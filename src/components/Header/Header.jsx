@@ -17,6 +17,7 @@ import {
 import Logo from "@/components/Common/Logo";
 import SearchBox from "@/components/Search/SearchBox";
 import { useStore } from "@/lib/store";
+import { loadSession } from "@/lib/clientSession";
 import { useLocation } from "@/lib/locationContext";
 
 const LocationModal = dynamic(() => import("./LocationModal"), { ssr: false });
@@ -47,7 +48,7 @@ export default function Header({ initialCategories = [] }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [initialCategories.length]);
-  useEffect(() => { fetch("/api/auth/session").then(r=>r.json()).then(data=>setAuth({...data,loaded:true})).catch(()=>setAuth({admin:null,customer:null,loaded:true})); }, []);
+  useEffect(() => { loadSession().then(data=>setAuth({...data,loaded:true})).catch(()=>setAuth({admin:null,customer:null,loaded:true})); }, []);
   const signOut = async (type) => { await fetch("/api/auth/logout", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({type}) }); if(type==="customer") logout(); setAuth((x)=>({...x,[type]:null})); router.refresh(); };
   const navEntries = dynamicCategories.map((category) => [category.name, { slug: category.slug, items: category.subcategories || [] }]);
 

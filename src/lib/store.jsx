@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { totals } from "@/lib/catalog";
+import { loadSession } from "@/lib/clientSession";
 
 const Ctx = createContext(null);
 const KEY = "dawai24-store-v1";
@@ -27,7 +28,25 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     let saved = initial;
     try { const raw = localStorage.getItem(KEY); if (raw) saved = { ...initial, ...JSON.parse(raw),addresses:[],orders:[] }; } catch {}
-    fetch("/api/auth/session").then((r)=>r.ok?r.json():{}).then(async(auth)=>{const customer=auth.customer||null;const addresses=customer?await fetch("/api/customer/addresses").then(r=>r.ok?r.json():[]):[];let cart=saved.cart;try{const pending=customer?JSON.parse(localStorage.getItem(PENDING_CART_KEY)||"null"):null;if(pending?.id){cart=addCartLine(cart,pending.id,Math.max(1,Number(pending.qty)||1));localStorage.removeItem(PENDING_CART_KEY)}}catch{}setState({...saved,cart,user:customer,addresses})}).catch(()=>setState({...saved,user:null,addresses:[]})).finally(()=>setReady(true));
+    let current = true;
+    loadSession().then(async ({ customer }) => {
+      if (!current) return;
+      const addresses = customer
+        ? await fetch("/api/customer/addresses").then(r => r.ok ? r.json() : []).catch(() => [])
+        : [];
+      if (!current) return;
+      let cart = saved.cart;
+      try {
+        const pending = customer && JSON.parse(localStorage.getItem(PENDING_CART_KEY) || "null");
+        if (pending?.id) {
+          cart = addCartLine(cart, pending.id, Math.max(1, Number(pending.qty) || 1));
+          localStorage.removeItem(PENDING_CART_KEY);
+        }
+      } catch {}
+      setState({ ...saved, cart, user: customer, addresses });
+    }).catch(() => { if (current) setState({ ...saved, user: null, addresses: [] }); })
+      .finally(() => { if (current) setReady(true); });
+    return () => { current = false; };
   }, []);
 
   useEffect(() => {

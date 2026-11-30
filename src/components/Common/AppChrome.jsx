@@ -6,6 +6,7 @@ import { StoreProvider } from "@/lib/store";
 import { LocationProvider } from "@/lib/locationContext";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import WhatsAppFloat from "@/components/Common/WhatsAppFloat";
 import SubmissionGuard from "@/components/Common/SubmissionGuard";
 import CartLoginModal from "@/components/Common/CartLoginModal";
 import CustomerShell from "@/components/Account/CustomerShell";
@@ -20,5 +21,22 @@ export default function AppChrome({ children, categories = [] }) {
   const pathname = usePathname();
   const isCustomerPortal = pathname.startsWith("/account") || pathname.startsWith("/orders") || pathname.startsWith("/wishlist");
   if (pathname.startsWith("/admin")) return children;
-  return <StoreProvider><LocationProvider><SubmissionGuard />{isCustomerPortal ? <CustomerShell>{children}</CustomerShell> : <><Header initialCategories={categories} /><main className="min-h-[60vh]">{children}</main><Footer /><CartDrawer /><CartLoginModal /></>}<Toasts /></LocationProvider></StoreProvider>;
+  return (
+    <StoreProvider>
+      <LocationProvider>
+        <SubmissionGuard />
+        {isCustomerPortal ? <CustomerShell>{children}</CustomerShell> : (
+          <>
+            <Header initialCategories={categories} />
+            <main className="min-h-[60vh]">{children}</main>
+            <Footer />
+            <CartDrawer />
+            <CartLoginModal />
+            <WhatsAppFloat />
+          </>
+        )}
+        <Toasts />
+      </LocationProvider>
+    </StoreProvider>
+  );
 }

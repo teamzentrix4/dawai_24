@@ -1,5 +1,4 @@
 import "./globals.css";
-import WhatsAppFloat from "@/components/Common/WhatsAppFloat";
 import AppChrome from "@/components/Common/AppChrome";
 import { getPublicCategories } from "@/lib/publicCategories";
 
@@ -14,7 +13,6 @@ export default async function RootLayout({children}){
         <AppChrome categories={categories}>
           {children}
         </AppChrome>
-        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -2,6 +2,13 @@ import { NextResponse } from "next/server";
 
 export function middleware(request) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/api/auth/session" && request.method === "GET"
+      && !request.cookies.get("dawai24_admin_session")?.value
+      && !request.cookies.get("dawai24_customer_session")?.value) {
+    return NextResponse.json({ admin: null, customer: null }, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
   if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !request.cookies.get("dawai24_admin_session")) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", "/admin");
