@@ -8,13 +8,13 @@ export const LOCATION_STORAGE_KEY = "dawai24_user_location";
 export const LOCATION_PROMPTED_KEY = "dawai24_location_prompted";
 
 const DEFAULT_LOCATION = {
-  city: "Bengaluru",
-  state: "Karnataka",
-  pincode: "560102",
-  area: "HSR Layout",
-  formattedAddress: "HSR Layout, Bengaluru, Karnataka 560102",
-  lat: 12.9121,
-  lng: 77.6446,
+  city: "moraradabad",
+  state: "uttar pradesh",
+  pincode: "244001",
+  area: "Moraradabad",
+  formattedAddress: "Moraradabad, Uttar Pradesh 244001",
+  lat: 28.8418,
+  lng: 78.7765,
   method: "DEFAULT", // "GPS" | "MANUAL" | "DEFAULT"
   selectedAt: null,
 };
