@@ -1,25 +1,78 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MapPin, Phone, MessageSquare, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, Phone, MessageSquare, Clock, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import { useStore } from "@/lib/store";
+import { validateFullName, validateEmail, validatePhone, validateMessage } from "@/lib/validation";
 
 export default function Contact() {
   const { toast } = useStore();
   const [f, setF] = useState({ name: "", email: "", phone: "", message: "" });
   const [err, setErr] = useState({});
+  const [touched, setTouched] = useState({});
+  const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+
+  const validateField = (field, val) => {
+    switch (field) {
+      case "name":
+        return validateFullName(val).error;
+      case "email":
+        return validateEmail(val).error;
+      case "phone":
+        return val && val.trim() ? validatePhone(val).error : null;
+      case "message":
+        return validateMessage(val, 10, 2000, "Inquiry message").error;
+      default:
+        return null;
+    }
+  };
+
+  const handleBlur = (field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErr((prev) => ({ ...prev, [field]: validateField(field, f[field]) }));
+  };
+
+  const handleChange = (field, val) => {
+    setF((prev) => ({ ...prev, [field]: val }));
+    if (touched[field]) {
+      setErr((prev) => ({ ...prev, [field]: validateField(field, val) }));
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
-    const v = {};
-    if (f.name.trim().length < 2) v.name = "Enter your full name";
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) v.email = "Enter a valid email address";
-    if (f.message.trim().length < 8) v.message = "Please write a brief description of your inquiry";
+    if (busy) return;
+
+    const v = {
+      name: validateField("name", f.name),
+      email: validateField("email", f.email),
+      phone: validateField("phone", f.phone),
+      message: validateField("message", f.message),
+    };
+
+    setTouched({ name: true, email: true, phone: true, message: true });
     setErr(v);
-    if (Object.keys(v).length) return;
-    try{const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)});if(!response.ok)throw new Error("Message could not be submitted");setSent(true);toast("Thank you! Your message has been received.","success");}catch(error){toast(error.message,"error")}
+
+    if (Object.values(v).some(Boolean)) return;
+
+    setBusy(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(f)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Message could not be submitted");
+      setSent(true);
+      toast("Thank you! Your message has been received.", "success");
+    } catch (error) {
+      toast(error.message, "error");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -61,32 +114,44 @@ export default function Contact() {
               <form onSubmit={submit} className="space-y-4" noValidate>
                 <div>
                   <label htmlFor="cn" className="text-[12px] font-bold text-[#171725] block mb-1">
-                    Your Full Name
+                    Your Full Name <span className="text-[#FF4D4F]">*</span>
                   </label>
                   <input
                     id="cn"
-                    className={`input ${err.name ? "error" : ""}`}
+                    className={`input ${touched.name && err.name ? "!border-[#FF4D4F] !bg-[#FFF2F0]" : ""}`}
                     placeholder="e.g. Vikram Malhotra"
                     value={f.name}
-                    onChange={(e) => setF({ ...f, name: e.target.value })}
+                    onChange={(e) => handleChange("name", e.target.value)}
+                    onBlur={() => handleBlur("name")}
                   />
-                  {err.name && <p className="field-error">{err.name}</p>}
+                  {touched.name && err.name && (
+                    <p className="text-[11px] text-[#FF4D4F] flex items-center gap-1 mt-1">
+                      <AlertCircle size={12} className="shrink-0" />
+                      <span>{err.name}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="ce" className="text-[12px] font-bold text-[#171725] block mb-1">
-                      Email Address
+                      Email Address <span className="text-[#FF4D4F]">*</span>
                     </label>
                     <input
                       id="ce"
                       type="email"
-                      className={`input ${err.email ? "error" : ""}`}
+                      className={`input ${touched.email && err.email ? "!border-[#FF4D4F] !bg-[#FFF2F0]" : ""}`}
                       placeholder="vikram@example.com"
                       value={f.email}
-                      onChange={(e) => setF({ ...f, email: e.target.value })}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      onBlur={() => handleBlur("email")}
                     />
-                    {err.email && <p className="field-error">{err.email}</p>}
+                    {touched.email && err.email && (
+                      <p className="text-[11px] text-[#FF4D4F] flex items-center gap-1 mt-1">
+                        <AlertCircle size={12} className="shrink-0" />
+                        <span>{err.email}</span>
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="cp" className="text-[12px] font-bold text-[#171725] block mb-1">
@@ -94,31 +159,49 @@ export default function Contact() {
                     </label>
                     <input
                       id="cp"
-                      className="input"
+                      className={`input ${touched.phone && err.phone ? "!border-[#FF4D4F] !bg-[#FFF2F0]" : ""}`}
                       placeholder="10-digit mobile"
+                      maxLength={10}
                       value={f.phone}
-                      onChange={(e) => setF({ ...f, phone: e.target.value.replace(/\D/g, "") })}
+                      onChange={(e) => handleChange("phone", e.target.value.replace(/\D/g, ""))}
+                      onBlur={() => handleBlur("phone")}
                     />
+                    {touched.phone && err.phone && (
+                      <p className="text-[11px] text-[#FF4D4F] flex items-center gap-1 mt-1">
+                        <AlertCircle size={12} className="shrink-0" />
+                        <span>{err.phone}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="cm" className="text-[12px] font-bold text-[#171725] block mb-1">
-                    How can we help?
+                    How can we help? <span className="text-[#FF4D4F]">*</span>
                   </label>
                   <textarea
                     id="cm"
                     rows={4}
-                    className={`input ${err.message ? "error" : ""}`}
+                    className={`input ${touched.message && err.message ? "!border-[#FF4D4F] !bg-[#FFF2F0]" : ""}`}
                     placeholder="Ask about active salts, order tracking, prescription verification..."
                     value={f.message}
-                    onChange={(e) => setF({ ...f, message: e.target.value })}
+                    onChange={(e) => handleChange("message", e.target.value)}
+                    onBlur={() => handleBlur("message")}
                   />
-                  {err.message && <p className="field-error">{err.message}</p>}
+                  {touched.message && err.message && (
+                    <p className="text-[11px] text-[#FF4D4F] flex items-center gap-1 mt-1">
+                      <AlertCircle size={12} className="shrink-0" />
+                      <span>{err.message}</span>
+                    </p>
+                  )}
                 </div>
 
-                <button type="submit" className="btn btn-primary w-full py-3 text-[14px] font-bold tracking-wide">
-                  Submit Inquiry
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="btn btn-primary w-full py-3 text-[14px] font-bold tracking-wide disabled:opacity-60 cursor-pointer"
+                >
+                  {busy ? "Submitting..." : "Submit Inquiry"}
                 </button>
               </form>
             )}

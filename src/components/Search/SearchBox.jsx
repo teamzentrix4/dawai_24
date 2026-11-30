@@ -220,13 +220,9 @@ export default function SearchBox({
             </div>
           )}
 
-          {/* Right Action: Clear or Spinner or Pill Search Button */}
+          {/* Right Action: Clear or Pill Search Button */}
           <div className="absolute right-2 sm:right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-            {loading ? (
-              <div className="p-1 text-[#FF6B5A] animate-spin">
-                <Loader2 size={16} />
-              </div>
-            ) : query ? (
+            {query ? (
               <button
                 type="button"
                 onClick={() => {

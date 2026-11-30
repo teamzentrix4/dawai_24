@@ -142,9 +142,9 @@ export default function Footer() {
         <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#92929D]">
           <p>© {new Date().getFullYear()} Dawai24. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/policies/privacy-policy" className="hover:text-[#171725]">Privacy</Link>
-            <Link href="/policies/terms-and-conditions" className="hover:text-[#171725]">Terms</Link>
-            <Link href="/help" className="hover:text-[#171725]">Security</Link>
+            <Link href="/privacy-policy" className="hover:text-[#FF6B5A] transition-colors">Privacy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-[#FF6B5A] transition-colors">Terms</Link>
+            <Link href="/privacy-policy#protection-measures" className="hover:text-[#FF6B5A] transition-colors">Security</Link>
           </div>
         </div>
       </div>

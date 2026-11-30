@@ -8,7 +8,13 @@ import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import CouponBox from "@/components/Cart/CouponBox";
 import Summary from "@/components/Cart/Summary";
 import { useStore } from "@/lib/store";
-import { validPin } from "@/components/Header/PinModal";
+import { 
+  validateFullName, 
+  validatePhone, 
+  validateAddress, 
+  validateCityState, 
+  validatePinCode 
+} from "@/lib/validation";
 
 const payments = [
   { id: "cod", label: "Cash on Delivery", desc: "Pay via Cash or UPI upon medicine arrival", icon: Banknote },
@@ -32,11 +38,21 @@ export default function Checkout() {
 
   const validate = (a) => {
     const e = {};
-    if (a.name.trim().length < 2) e.name = "Enter your full name";
-    if (!/^[6-9]\d{9}$/.test(a.phone)) e.phone = "Enter a valid 10-digit mobile number";
-    if (a.address.trim().length < 6) e.address = "Enter your complete street address";
-    if (a.city.trim().length < 2) e.city = "Enter your city";
-    if (!validPin(a.pin)) e.pin = "Enter a valid 6-digit PIN code";
+    const n = validateFullName(a.name);
+    if (!n.isValid) e.name = n.error;
+
+    const p = validatePhone(a.phone);
+    if (!p.isValid) e.phone = p.error;
+
+    const ad = validateAddress(a.address, "Street address");
+    if (!ad.isValid) e.address = ad.error;
+
+    const c = validateCityState(a.city, "City");
+    if (!c.isValid) e.city = c.error;
+
+    const pinVal = validatePinCode(a.pin);
+    if (!pinVal.isValid) e.pin = pinVal.error;
+
     return e;
   };
 

@@ -66,16 +66,8 @@ export default function MedicineSearchDropdown({
       aria-label="Search suggestions"
       className={`absolute left-0 right-0 top-[calc(100%+8px)] z-50 bg-white rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.15)] border border-[#E2E8F0] overflow-hidden text-left max-h-[580px] overflow-y-auto overscroll-contain animate-in fade-in duration-150 ${className}`}
     >
-      {/* 1. Loading state */}
-      {loading && results.length === 0 && (
-        <div className="flex items-center gap-3 px-6 py-6 text-sm text-[#64748B]">
-          <div className="size-4 rounded-full border-2 border-[#FF6B5A] border-t-transparent animate-spin" />
-          <span>Searching medicines and substitutes...</span>
-        </div>
-      )}
-
       {/* 2. No results state */}
-      {!loading && hasSearched && results.length === 0 && (
+      {!loading && hasSearched && results.length === 0 && topTags.length === 0 && (
         <div className="px-6 py-8 text-center">
           <div className="size-12 rounded-full bg-[#F8FAFC] flex items-center justify-center mx-auto mb-3 text-[#94A3B8]">
             <Search size={22} />

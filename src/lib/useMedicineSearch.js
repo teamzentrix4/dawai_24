@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 
+// Client-side cache so repeated keystrokes return instantly without any network call
+const searchCache = new Map();
+
 export function useMedicineSearch(initialQuery = "") {
   const [query, setQuery] = useState(initialQuery);
   const [suggestions, setSuggestions] = useState([]);
@@ -12,7 +15,6 @@ export function useMedicineSearch(initialQuery = "") {
   const [hasSearched, setHasSearched] = useState(false);
 
   const abortControllerRef = useRef(null);
-  const timeoutRef = useRef(null);
 
   const fetchSuggestions = useCallback(async (searchTerm) => {
     const trimmed = searchTerm.trim();
@@ -25,12 +27,24 @@ export function useMedicineSearch(initialQuery = "") {
       return;
     }
 
+    const cacheKey = trimmed.toLowerCase();
+    if (searchCache.has(cacheKey)) {
+      const cached = searchCache.get(cacheKey);
+      setSuggestions(cached.suggestions || []);
+      setTopTags(cached.topTags || []);
+      setResults(cached.results || []);
+      setLoading(false);
+      setHasSearched(true);
+      return;
+    }
+
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
     abortControllerRef.current = new AbortController();
 
-    setLoading(true);
+    // Do NOT show blocking loading UI - keep search responsive and smooth
+    setLoading(false);
     setHasSearched(true);
 
     try {
@@ -40,29 +54,31 @@ export function useMedicineSearch(initialQuery = "") {
 
       if (!res.ok) throw new Error("Search request failed");
       const data = await res.json();
-      setSuggestions(data.suggestions || []);
-      setTopTags(data.topTags || []);
-      setResults(data.results || []);
+      
+      const payload = {
+        suggestions: data.suggestions || [],
+        topTags: data.topTags || [],
+        results: data.results || []
+      };
+
+      searchCache.set(cacheKey, payload);
+
+      setSuggestions(payload.suggestions);
+      setTopTags(payload.topTags);
+      setResults(payload.results);
     } catch (err) {
       if (err.name !== "AbortError") {
         console.error("Search error:", err);
-        setSuggestions([]);
-        setTopTags([]);
-        setResults([]);
       }
     } finally {
       setLoading(false);
     }
   }, []);
 
-  // Debounced input watcher
+  // Instant response on query change (no 200ms debounce wait)
   useEffect(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-
     if (query.trim().length >= 1) {
-      timeoutRef.current = setTimeout(() => {
-        fetchSuggestions(query);
-      }, 200);
+      fetchSuggestions(query);
     } else {
       setSuggestions([]);
       setTopTags([]);
@@ -70,10 +86,6 @@ export function useMedicineSearch(initialQuery = "") {
       setLoading(false);
       setHasSearched(false);
     }
-
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
   }, [query, fetchSuggestions]);
 
   const clear = useCallback(() => {
@@ -83,6 +95,7 @@ export function useMedicineSearch(initialQuery = "") {
     setResults([]);
     setIsOpen(false);
     setHasSearched(false);
+    setLoading(false);
   }, []);
 
   return {

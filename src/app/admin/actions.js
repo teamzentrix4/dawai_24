@@ -1,4 +1,5 @@
 "use server";
+
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -8,6 +9,7 @@ import { redirect } from "next/navigation";
 import { destroySession, getAdminSession } from "@/lib/auth";
 import { canPublishProduct, productData, productSteps, suggestedProductSlug, validateProduct } from "@/lib/productWizard";
 import { reserveProductIds } from "@/lib/productIdentity";
+import { validateFullName, validateEmail, validateNumeric, validateFileUpload } from "@/lib/validation";
 
 const slugify = (v) => v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const refresh = (...paths) => paths.forEach(revalidatePath);
@@ -18,21 +20,19 @@ async function saveLocalImage(file, folder) {
     return null;
   }
 
+  // Strict file validation
+  const validation = validateFileUpload(file, { maxSizeMB: 5, allowPdf: false, fieldName: "Image" });
+  if (!validation.isValid) {
+    throw new Error(validation.error);
+  }
+
   const allowedTypes = {
     "image/jpeg": ".jpg",
     "image/png": ".png",
     "image/webp": ".webp",
   };
 
-  const extension = allowedTypes[file.type];
-
-  if (!extension) {
-    throw new Error("Only JPG, PNG and WEBP images are allowed.");
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Image size must be less than 5MB.");
-  }
+  const extension = allowedTypes[file.type] || ".png";
 
   const directory = path.join(
     process.cwd(),
@@ -47,16 +47,15 @@ async function saveLocalImage(file, folder) {
   const filepath = path.join(directory, filename);
 
   const buffer = Buffer.from(await file.arrayBuffer());
-
   await writeFile(filepath, buffer);
 
   return `/uploads/${folder}/${filename}`;
 }
 
 export async function createCategory(formData) {
+  if (!await getAdminSession()) return;
   const name = formData.get("name")?.toString().trim();
-
-  if (!name) return;
+  if (!name || name.length < 2) return;
 
   const uploadedImage = await saveLocalImage(
     formData.get("image"),
@@ -82,10 +81,11 @@ export async function createCategory(formData) {
 }
 
 export async function updateCategory(formData) {
+  if (!await getAdminSession()) return;
   const id = formData.get("id")?.toString();
   const name = formData.get("name")?.toString().trim();
 
-  if (!id || !name) return;
+  if (!id || !name || name.length < 2) return;
 
   const uploadedImage = await saveLocalImage(
     formData.get("image"),
@@ -129,10 +129,11 @@ export async function toggleCategoryStatus(formData) {
 }
 
 export async function createSubcategory(formData) {
+  if (!await getAdminSession()) return;
   const name = formData.get("name")?.toString().trim();
   const categoryId = formData.get("categoryId")?.toString();
 
-  if (!name || !categoryId) return;
+  if (!name || name.length < 2 || !categoryId) return;
 
   const uploadedImage = await saveLocalImage(
     formData.get("image"),
@@ -159,10 +160,11 @@ export async function createSubcategory(formData) {
 }
 
 export async function updateSubcategory(formData) {
+  if (!await getAdminSession()) return;
   const id = formData.get("id")?.toString();
   const name = formData.get("name")?.toString().trim();
 
-  if (!id || !name) return;
+  if (!id || !name || name.length < 2) return;
 
   const uploadedImage = await saveLocalImage(
     formData.get("image"),
@@ -188,6 +190,7 @@ export async function updateSubcategory(formData) {
 }
 
 export async function deleteSubcategory(formData) {
+  if (!await getAdminSession()) return;
   const id = formData.get("id")?.toString();
 
   if (!id) return;
@@ -207,6 +210,7 @@ export async function deleteSubcategory(formData) {
 }
 
 export async function deleteCategory(formData) {
+  if (!await getAdminSession()) return;
   const id = formData.get("id")?.toString();
 
   if (!id) return;
@@ -235,6 +239,7 @@ export async function deleteCategory(formData) {
   refresh("/admin/categories", "/categories", "/");
   refreshCategoryNavigation();
 }
+
 export async function saveProduct(formData) {
   if (!await getAdminSession()) return { message: "Your admin session expired. Sign in again to save." };
 
@@ -308,6 +313,7 @@ export async function saveProduct(formData) {
     return { message: "Could not save the product. Your changes are still here. Please try again." };
   }
 }
+
 export async function publishAllProducts() {
   if (!await getAdminSession()) return { error: "Sign in as an admin to publish products." };
 
