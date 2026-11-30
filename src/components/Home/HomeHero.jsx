@@ -38,11 +38,11 @@ export default function HomeHero({ content }) {
               ))}
             </div>
 
-            {/* Desktop Hero Search Bar with Live Suggestions */}
-            <div className="mt-6 hidden w-full max-w-lg md:block relative z-40">
+            {/* Hero Search Bar with Live Suggestions (Exact PlatinumRx layout: id="hero-search", w-full md:w-[68%] lg:w-[60%]) */}
+            <div id="hero-search" className="mt-6 w-full md:w-[72%] lg:w-[64%] relative z-40">
               <SearchBox
-                placeholder="Search medicines, salts, brands..."
-                inputClassName="h-12 w-full rounded-full border border-transparent bg-white px-4 pl-11 pr-10 text-sm text-[#171725] shadow-sm outline-none focus:border-[#FF6B5A] focus:ring-2 focus:ring-[#FF6B5A]/20"
+                variant="banner"
+                placeholder="Search your Medicines"
               />
             </div>
 

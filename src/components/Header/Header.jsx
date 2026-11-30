@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { 
   ChevronDown, 
   Menu, 
@@ -15,6 +15,7 @@ import {
   LogOut
 } from "lucide-react";
 import Logo from "@/components/Common/Logo";
+import SearchBox from "@/components/Search/SearchBox";
 import { useStore } from "@/lib/store";
 import { useLocation } from "@/lib/locationContext";
 
@@ -22,6 +23,8 @@ const LocationModal = dynamic(() => import("./LocationModal"), { ssr: false });
 
 export default function Header({ initialCategories = [] }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const { count, user, openDrawer, logout } = useStore();
   const { location, openLocationModal } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,17 +32,17 @@ export default function Header({ initialCategories = [] }) {
   const [mobileExpandedTab, setMobileExpandedTab] = useState(null);
   const [dynamicCategories, setDynamicCategories] = useState(initialCategories);
   const [auth, setAuth] = useState({ admin: null, customer: null, loaded: false });
+  const [isScrolled, setIsScrolled] = useState(false);
   const timeoutRef = useRef(null);
 
-  // Close dropdown when scrolling
+  // Close dropdown and track scroll threshold for sticky search
   useEffect(() => {
-    // The layout supplies this data on first render. Only fall back to the API
-    // if the cached server data was unavailable.
     if (!initialCategories.length) {
       fetch("/api/catalog/categories", { cache: "force-cache" }).then((r) => r.json()).then(setDynamicCategories).catch(() => setDynamicCategories([]));
     }
     const handleScroll = () => {
       setActiveDropdown(null);
+      setIsScrolled(window.scrollY > 80);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -86,10 +89,12 @@ export default function Header({ initialCategories = [] }) {
             {/* Vertical Divider */}
             <div className="hidden sm:block h-7 w-[1px] bg-[#E2E4E8]" />
 
-            {/* Delivering to Selector */}
+            {/* Delivering to Selector (Visible in header on desktop when not scrolled, or always unless replaced by search) */}
             <button
               onClick={openLocationModal}
-              className="flex items-center gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-100/80 transition-colors group cursor-pointer border border-transparent hover:border-slate-200"
+              className={`flex items-center gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-100/80 transition-colors group cursor-pointer border border-transparent hover:border-slate-200 ${
+                !isHomePage && isScrolled ? "hidden xl:flex" : ""
+              }`}
               title="Change Delivery Location"
             >
               <div className="w-8 h-8 rounded-lg bg-[#FFF1EF] flex items-center justify-center text-[#FF6B5A] group-hover:scale-105 transition-transform shrink-0">
@@ -111,6 +116,23 @@ export default function Header({ initialCategories = [] }) {
               </div>
             </button>
           </div>
+
+          {/* Center: Sticky Search Bar on inner pages when scrolled (Exact PlatinumRx behavior) */}
+          {!isHomePage && (
+            <div
+              className={`flex-1 max-w-xl mx-2 relative z-50 transition-all duration-300 ease-in-out ${
+                isScrolled
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 -translate-y-2 pointer-events-none hidden md:block"
+              }`}
+            >
+              <SearchBox
+                variant="header"
+                placeholder="Search your Medicines"
+                className="w-full"
+              />
+            </div>
+          )}
 
           {/* Right section: Wallet, Cart, Login */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -172,7 +194,7 @@ export default function Header({ initialCategories = [] }) {
 
         {/* Navigation Tabs Bar with Dropdowns (Desktop) */}
         <nav 
-          className="hidden md:block border-t border-[#F0F2F5] bg-white relative" 
+          className="hidden md:block border-t border-[#F0F2F5] bg-white relative z-10" 
           aria-label="Category Navigation"
         >
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6">

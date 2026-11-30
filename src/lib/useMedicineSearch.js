@@ -5,6 +5,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 export function useMedicineSearch(initialQuery = "") {
   const [query, setQuery] = useState(initialQuery);
   const [suggestions, setSuggestions] = useState([]);
+  const [topTags, setTopTags] = useState([]);
+  const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
@@ -16,6 +18,8 @@ export function useMedicineSearch(initialQuery = "") {
     const trimmed = searchTerm.trim();
     if (trimmed.length < 1) {
       setSuggestions([]);
+      setTopTags([]);
+      setResults([]);
       setLoading(false);
       setHasSearched(false);
       return;
@@ -37,26 +41,32 @@ export function useMedicineSearch(initialQuery = "") {
       if (!res.ok) throw new Error("Search request failed");
       const data = await res.json();
       setSuggestions(data.suggestions || []);
+      setTopTags(data.topTags || []);
+      setResults(data.results || []);
     } catch (err) {
       if (err.name !== "AbortError") {
         console.error("Search error:", err);
         setSuggestions([]);
+        setTopTags([]);
+        setResults([]);
       }
     } finally {
       setLoading(false);
     }
   }, []);
 
-  // Debounced input watcher (250ms delay per requirements)
+  // Debounced input watcher
   useEffect(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
 
     if (query.trim().length >= 1) {
       timeoutRef.current = setTimeout(() => {
         fetchSuggestions(query);
-      }, 250);
+      }, 200);
     } else {
       setSuggestions([]);
+      setTopTags([]);
+      setResults([]);
       setLoading(false);
       setHasSearched(false);
     }
@@ -69,6 +79,8 @@ export function useMedicineSearch(initialQuery = "") {
   const clear = useCallback(() => {
     setQuery("");
     setSuggestions([]);
+    setTopTags([]);
+    setResults([]);
     setIsOpen(false);
     setHasSearched(false);
   }, []);
@@ -77,6 +89,8 @@ export function useMedicineSearch(initialQuery = "") {
     query,
     setQuery,
     suggestions,
+    topTags,
+    results,
     loading,
     isOpen,
     setIsOpen,

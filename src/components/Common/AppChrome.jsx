@@ -14,12 +14,11 @@ import CustomerShell from "@/components/Account/CustomerShell";
 // the JavaScript required for the first page render.
 const CartDrawer = dynamic(() => import("@/components/Cart/CartDrawer"), { ssr: false });
 const Toasts = dynamic(() => import("@/components/Common/Toasts"), { ssr: false });
-const BackToTop = dynamic(() => import("@/components/Common/BackToTop"), { ssr: false });
 const LocationModal = dynamic(() => import("@/components/Header/LocationModal"), { ssr: false });
 
 export default function AppChrome({ children, categories = [] }) {
   const pathname = usePathname();
   const isCustomerPortal = pathname.startsWith("/account") || pathname.startsWith("/orders") || pathname.startsWith("/wishlist");
   if (pathname.startsWith("/admin")) return children;
-  return <StoreProvider><LocationProvider><SubmissionGuard />{isCustomerPortal ? <CustomerShell>{children}</CustomerShell> : <><Header initialCategories={categories} /><main className="min-h-[60vh]">{children}</main><Footer /><CartDrawer /><BackToTop /><CartLoginModal /></>}<Toasts /></LocationProvider></StoreProvider>;
+  return <StoreProvider><LocationProvider><SubmissionGuard />{isCustomerPortal ? <CustomerShell>{children}</CustomerShell> : <><Header initialCategories={categories} /><main className="min-h-[60vh]">{children}</main><Footer /><CartDrawer /><CartLoginModal /></>}<Toasts /></LocationProvider></StoreProvider>;
 }

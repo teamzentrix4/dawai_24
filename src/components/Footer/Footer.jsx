@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Common/Logo";
+import SocialLinks from "@/components/Common/SocialLinks";
 import { ShieldCheck, Truck, Headphones, RotateCcw } from "lucide-react";
 
 export const footerSections = [
@@ -100,16 +101,18 @@ export default function Footer() {
       <div className="container-x py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
 
-          {/* Company Bio */}
+          {/* Company Bio & Social Media */}
           <div className="lg:col-span-2 space-y-4 pr-0 lg:pr-6">
             <Logo width={42} height={42} />
-            {/* <p className="text-[13px] text-[#696974] leading-relaxed">
-              Davai24 is India&apos;s leading platform for affordable, quality-assured substitute & branded medicines. 
-              We help families save up to 70% on monthly prescription bills with 100% same salt composition.
-            </p> */}
             <div className="pt-2 text-[12px] text-[#92929D] space-y-1">
-              <p><strong className="text-[#171725]">Address:</strong>A-11, Amity Rd, A Block, C Block, Sector 125, Noida, Uttar Pradesh 201313</p>
-              <p><strong className="text-[#171725]">Support:</strong>8958622622</p>
+              <p><strong className="text-[#171725]">Address: </strong>A-11, Amity Rd, A Block, C Block, Sector 125, Noida, Uttar Pradesh 201313</p>
+              <p><strong className="text-[#171725]">Support: </strong>8958622622</p>
+            </div>
+            
+            {/* Social Media Links */}
+            <div className="pt-2">
+              <p className="text-[12px] font-semibold text-[#171725] mb-2.5">Follow Us</p>
+              <SocialLinks variant="circle" iconSize={17} />
             </div>
           </div>
 
