@@ -25,26 +25,43 @@ export function resetMailConfigIssues() {
 }
 
 export async function sendOtpEmail(email, code) {
+  const host = process.env.SMTP_HOST.trim();
   const port = Number(process.env.SMTP_PORT?.trim() || "587");
   const secure = (process.env.SMTP_SECURE?.trim().toLowerCase() || String(port === 465)) === "true";
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST.trim(),
-    port,
-    secure,
-    requireTLS: !secure,
-    auth: { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS },
-    connectionTimeout: 7000,
-    greetingTimeout: 5000,
-    socketTimeout: 12000,
-  });
-  try {
-    await transport.sendMail({
-      from: process.env.SMTP_FROM.trim(),
-      to: email,
-      subject: "Your Dawai24 password reset code",
-      text: `Your Dawai24 verification code is ${code}. It expires in 10 minutes. If you did not request this, please ignore this email.`,
-    });
-  } finally {
-    transport.close();
+  const auth = { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS };
+  const message = {
+    from: process.env.SMTP_FROM.trim(),
+    to: email,
+    subject: "Your Dawai24 password reset code",
+    text: `Your Dawai24 verification code is ${code}. It expires in 10 minutes. If you did not request this, please ignore this email.`,
+  };
+  const configurations = [{ port, secure }];
+  if (/^(smtp\.)?gmail\.com$/i.test(host) && port !== 587) {
+    configurations.push({ port: 587, secure: false });
   }
+
+  let lastError;
+  for (const configuration of configurations) {
+    const transport = nodemailer.createTransport({
+      host,
+      port: configuration.port,
+      secure: configuration.secure,
+      requireTLS: !configuration.secure,
+      family: 4,
+      auth,
+      tls: { servername: host, minVersion: "TLSv1.2" },
+      connectionTimeout: 5000,
+      greetingTimeout: 4000,
+      socketTimeout: 8000,
+    });
+    try {
+      await transport.sendMail(message);
+      return;
+    } catch (error) {
+      lastError = error;
+    } finally {
+      transport.close();
+    }
+  }
+  throw lastError || new Error("SMTP delivery failed");
 }
