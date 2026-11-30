@@ -43,14 +43,6 @@ export default async function Products() {
         <PublishAllProducts action={publishAllProducts} draftCount={draftCount} />
       </>}
     />
-    {products.length ? (
-      <ProductTable products={products} deleteAction={deleteProduct} toggleAction={toggleProduct} />
-    ) : (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-        <h2 className="text-lg font-extrabold">Your catalogue is empty</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">Add the first product after creating its category. Published products appear on the customer website immediately.</p>
-        <Link href="/admin/products/new" className="mt-5 inline-flex rounded-xl bg-[#7b2cbf] px-5 py-3 text-sm font-bold text-white">Add first product</Link>
-      </div>
-    )}
+    <ProductTable products={products} deleteAction={deleteProduct} toggleAction={toggleProduct} />
   </section>;
 }

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { readSheet } from "read-excel-file/node";
 import { maxProductFileBytes, readProductRows, validateProductRows } from "./productImport.js";
-import { slugifyProduct, suggestedProductSlug } from "./productWizard.js";
+import { isPendingCategory, slugifyProduct, suggestedProductSlug } from "./productWizard.js";
 import { lockProductCreation, reserveProductIds } from "./productIdentity.js";
 import { mergeColumns, normalizeProductName, planProductImport } from "./productImportMerge.js";
 
@@ -57,6 +57,44 @@ async function fillExistingProducts(tx, updates, brandIds) {
   if (count !== updates.length) throw Object.assign(new Error("Product changed during import"), { code: "IMPORT_CHANGED" });
 }
 
+function productPreview(creates, updates, catalogue) {
+  const categories = new Map(catalogue.map(category => [category.id, category]));
+  const details = entry => {
+    const category = categories.get(entry.data.categoryId);
+    const subcategory = category?.subcategories.find(item => item.id === entry.data.subcategoryId);
+    return {
+      category: category && !isPendingCategory(category) ? category.name : "Pending review",
+      subcategory: subcategory && !isPendingCategory(subcategory) ? subcategory.name : "Uncategorised",
+    };
+  };
+  return [
+    ...creates.map(entry => ({
+      row: entry.row,
+      action: "New draft",
+      id: "Auto on import",
+      name: entry.data.name,
+      imageUrl: entry.data.imageUrl || "",
+      sku: entry.data.sku || "(Auto)",
+      brand: entry.brand || "No brand",
+      price: entry.data.price == null ? null : Number(entry.data.price),
+      stock: Number(entry.data.stock || 0),
+      ...details(entry),
+    })),
+    ...updates.map(entry => ({
+      row: null,
+      action: "Update existing",
+      id: entry.id,
+      name: entry.data.name,
+      imageUrl: entry.data.imageUrl || "",
+      sku: entry.data.sku || "No SKU",
+      brand: entry.brand || "No brand",
+      price: entry.data.price == null ? null : Number(entry.data.price),
+      stock: Number(entry.data.stock || 0),
+      ...details(entry),
+    })),
+  ].slice(0, 10);
+}
+
 export async function importProductWorkbook(db, file, commit) {
   if (!file || typeof file.arrayBuffer !== "function" || !/\.xlsx$/i.test(file.name ?? "") || !file.size) {
     return { message: "Choose an Excel workbook (.xlsx)." };
@@ -86,9 +124,10 @@ export async function importProductWorkbook(db, file, commit) {
       if (data.price == null) errors.push({ row, fields: { selling_price: "Enter a selling price for this new product." } });
     }
     const counts = { imported: creates.length, updated: updates.length, skipped };
+    const previewProducts = productPreview(creates, updates, categories);
     // Preview counts are separate from the saved result, even for a browser tab on an older UI.
-    if (errors.length || !commit) return { total: rows.length, preview: counts, warnings, errors };
-    const completed = { completed: true, ...counts, warnings };
+    if (errors.length || !commit) return { total: rows.length, preview: counts, previewProducts, warnings, errors };
+    const completed = { completed: true, total: rows.length, ...counts, previewProducts, warnings };
     if (!creates.length && !updates.length) return completed;
     const productIds = creates.length ? await reserveProductIds(tx, creates.length) : [];
     const slugs = creates.length ? await generateImportSlugs(tx, creates, productIds) : [];
