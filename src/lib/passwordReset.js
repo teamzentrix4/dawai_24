@@ -33,14 +33,18 @@ export async function sendOtpEmail(email, code) {
     secure,
     requireTLS: !secure,
     auth: { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS },
-    connectionTimeout: 10000,
+    connectionTimeout: 7000,
     greetingTimeout: 5000,
-    socketTimeout: 10000,
+    socketTimeout: 12000,
   });
-  await transport.sendMail({
-    from: process.env.SMTP_FROM.trim(),
-    to: { address: email, name: "" },
-    subject: "Your Dawai24 password reset code",
-    text: `Your Dawai24 verification code is ${code}. It expires in 10 minutes. If you did not request this, please ignore this email.`,
-  });
+  try {
+    await transport.sendMail({
+      from: process.env.SMTP_FROM.trim(),
+      to: email,
+      subject: "Your Dawai24 password reset code",
+      text: `Your Dawai24 verification code is ${code}. It expires in 10 minutes. If you did not request this, please ignore this email.`,
+    });
+  } finally {
+    transport.close();
+  }
 }

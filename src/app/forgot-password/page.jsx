@@ -4,7 +4,21 @@ import Link from "next/link";
 import { CheckCircle2, Eye, EyeOff, KeyRound, LoaderCircle } from "lucide-react";
 import AuthShell from "@/components/Forms/AuthShell";
 
-const request = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(async r => { const data = await r.json(); if (!r.ok) throw new Error(data.error || "Something went wrong."); return data; });
+async function request(url, body) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const contentType = response.headers.get("content-type") || "";
+  const data = contentType.includes("application/json")
+    ? await response.json().catch(() => ({}))
+    : {};
+  if (!response.ok) {
+    throw new Error(data.error || "Password reset service is temporarily unavailable. Please try again.");
+  }
+  return data;
+}
 export default function ForgotPassword() {
   const [step, setStep] = useState("email"), [email, setEmail] = useState(""), [otp, setOtp] = useState(Array(6).fill("")), [token, setToken] = useState(""), [password, setPassword] = useState(""), [confirm, setConfirm] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false), [cooldown, setCooldown] = useState(0), [show, setShow] = useState(false); const refs = useRef([]);
   useEffect(() => { if (!cooldown) return; const timer = setInterval(() => setCooldown(x => x - 1), 1000); return () => clearInterval(timer); }, [cooldown]);
