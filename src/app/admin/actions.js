@@ -349,8 +349,26 @@ export async function toggleProduct(formData) {
 export async function deleteProduct(formData){const id=formData.get("id")?.toString();const used=await db.orderItem.count({where:{productId:id}});if(used)await db.product.update({where:{id},data:{active:false,stock:0}});else await db.product.delete({where:{id}});refresh("/admin","/admin/products","/medicines","/");}
 export async function createBanner(formData){await db.banner.create({data:{title:formData.get("title")?.toString(),imageUrl:formData.get("imageUrl")?.toString(),linkUrl:formData.get("linkUrl")?.toString()||null,placement:formData.get("placement")?.toString(),active:true}});refresh("/admin/content","/");}
 export async function deleteBanner(formData){await db.banner.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/content","/");}
-export async function updateOrderStatus(formData){await db.order.update({where:{id:formData.get("id")?.toString()},data:{status:formData.get("status")?.toString()}});refresh("/admin","/admin/orders");}
-export async function updatePrescriptionStatus(formData){await db.prescription.update({where:{id:formData.get("id")?.toString()},data:{status:formData.get("status")?.toString(),notes:formData.get("notes")?.toString()||null}});refresh("/admin","/admin/prescriptions");}
+export async function updateOrderStatus(formData){
+  if(!await getAdminSession()) return;
+  const id=formData.get("id")?.toString();
+  const status=formData.get("status")?.toString();
+  const statuses=["PENDING","CONFIRMED","PACKED","OUT_FOR_DELIVERY","DELIVERED","CANCELLED","RETURNED"];
+  if(!id||!statuses.includes(status)) return;
+  await db.order.updateMany({where:{id},data:{status}});
+  refresh("/admin","/admin/orders");
+}
+export async function updatePrescriptionStatus(formData){
+  const auth=await getAdminSession();
+  if(!auth) return;
+  const id=formData.get("id")?.toString();
+  const status=formData.get("status")?.toString();
+  const notes=formData.get("notes")?.toString().trim().slice(0,2000)||null;
+  const statuses=["PENDING","APPROVED","REJECTED","NEEDS_CLARIFICATION"];
+  if(!id||!statuses.includes(status)) return;
+  await db.prescription.updateMany({where:{id},data:{status,notes,reviewedBy:auth.user.email}});
+  refresh("/admin","/admin/prescriptions");
+}
 export async function createCoupon(formData){await db.coupon.create({data:{code:formData.get("code")?.toString().toUpperCase(),type:formData.get("type")?.toString(),value:Number(formData.get("value")),minOrderValue:Number(formData.get("minOrderValue")||0),active:true}});refresh("/admin/marketing");}
 export async function deleteCoupon(formData){await db.coupon.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/marketing");}
 export async function logoutAdmin(){await destroySession("ADMIN");redirect("/");}
