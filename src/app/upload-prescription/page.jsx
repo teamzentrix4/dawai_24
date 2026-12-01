@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import { useStore } from "@/lib/store";
+import { validateFullName, validatePhone, validateFileUpload } from "@/lib/validation";
 
-const MAX = 5 * 1024 * 1024;
-const OK = ["image/jpeg", "image/png", "application/pdf"];
+const MAX_MB = 5;
 
 export default function UploadPrescription() {
   const { toast } = useStore();
@@ -35,8 +35,10 @@ export default function UploadPrescription() {
   const pick = (f) => {
     setErr("");
     if (!f) return;
-    if (!OK.includes(f.type)) return setErr("Only JPG, PNG or PDF files are allowed.");
-    if (f.size > MAX) return setErr("File exceeds 5 MB limit.");
+    const fileVal = validateFileUpload(f, { maxSizeMB: MAX_MB, allowPdf: true, fieldName: "Prescription" });
+    if (!fileVal.isValid) {
+      return setErr(fileVal.error);
+    }
     if (url) URL.revokeObjectURL(url);
     setFile(f);
     setUrl(URL.createObjectURL(f));

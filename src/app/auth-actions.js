@@ -1,26 +1,175 @@
 "use server";
-import {redirect} from "next/navigation";import {db} from "@/lib/db";import {createSession,hashPassword,verifyPassword} from "@/lib/auth";
-const fail=(path,message)=>redirect(`${path}?error=${encodeURIComponent(message)}`);
-export async function setupAdmin(formData){const name=formData.get("name")?.toString().trim(),email=formData.get("email")?.toString().trim().toLowerCase(),password=formData.get("password")?.toString();if(!name||!/^\S+@\S+\.\S+$/.test(email||""))fail("/admin/login","Enter a valid name and email.");if(!password||password.length<8)fail("/admin/login","Password must contain at least 8 characters.");const configured=await db.adminUser.count({where:{passwordHash:{not:null}}});if(configured)fail("/admin/login","Admin account is already configured.");let admin=await db.adminUser.findFirst({orderBy:{createdAt:"asc"}});if(admin)admin=await db.adminUser.update({where:{id:admin.id},data:{name,email,passwordHash:hashPassword(password)}});else admin=await db.adminUser.create({data:{name,email,passwordHash:hashPassword(password),role:"ADMIN"}});await createSession(admin.id,"ADMIN");redirect("/admin")}
-export async function adminLogin(formData){const email=formData.get("email")?.toString().trim().toLowerCase(),password=formData.get("password")?.toString();const admin=await db.adminUser.findUnique({where:{email}});if(!admin||!verifyPassword(password,admin.passwordHash))fail("/admin/login","Incorrect email or password.");await createSession(admin.id,"ADMIN");redirect("/admin")}
-export async function customerSignup(formData){const name=formData.get("name")?.toString().trim(),email=formData.get("email")?.toString().trim().toLowerCase(),phone=formData.get("phone")?.toString().replace(/\D/g,""),password=formData.get("password")?.toString(),confirm=formData.get("confirmPassword")?.toString(),next=formData.get("next")?.toString();if(!name||name.length<2)fail("/signup","Enter your full name.");if(!/^\S+@\S+\.\S+$/.test(email||""))fail("/signup","Enter a valid email address.");if(!/^[6-9]\d{9}$/.test(phone||""))fail("/signup","Enter a valid 10-digit mobile number.");if(!password||password.length<8)fail("/signup","Password must contain at least 8 characters.");if(password!==confirm)fail("/signup","Passwords do not match.");if(formData.get("agree")!=="on")fail("/signup","Please accept the terms and privacy policy.");const exists=await db.customer.findFirst({where:{OR:[{email},{phone}]}});if(exists)fail("/signup","An account with this email or mobile already exists.");const customer=await db.customer.create({data:{name,email,phone,passwordHash:hashPassword(password)}});await createSession(customer.id,"CUSTOMER");redirect(next?.startsWith("/")&&!next.startsWith("//")?next:"/account")}
-export async function customerLogin(formData) {
-  const login = formData.get("login")?.toString().trim().toLowerCase();
-  const password = formData.get("password")?.toString();
-  const next = formData.get("next")?.toString();
-  if (!login || !/^\S+@\S+\.\S+$/.test(login) || !password) fail("/login", "Enter your registered email address and password.");
 
-  // Customer and admin use the same email-only sign-in form. Lookups run in
-  // parallel so the form remains quick without supporting phone-based login.
+import { redirect } from "next/navigation";
+import { db } from "@/lib/db";
+import { createSession, hashPassword, verifyPassword } from "@/lib/auth";
+import { 
+  validateFullName, 
+  validateEmail, 
+  validatePhone, 
+  validatePassword, 
+  validateConfirmPassword, 
+  validateRequiredCheckbox 
+} from "@/lib/validation";
+
+const fail = (path, message) => redirect(`${path}?error=${encodeURIComponent(message)}`);
+
+/**
+ * 1. Initial Admin Account Setup Server Action
+ */
+export async function setupAdmin(formData) {
+  const rawName = formData.get("name")?.toString();
+  const rawEmail = formData.get("email")?.toString();
+  const rawPassword = formData.get("password")?.toString();
+
+  const nameVal = validateFullName(rawName);
+  if (!nameVal.isValid) fail("/admin/login", nameVal.error);
+
+  const emailVal = validateEmail(rawEmail);
+  if (!emailVal.isValid) fail("/admin/login", emailVal.error);
+
+  const passVal = validatePassword(rawPassword, true);
+  if (!passVal.isValid) fail("/admin/login", passVal.error);
+
+  const configured = await db.adminUser.count({ where: { passwordHash: { not: null } } });
+  if (configured) fail("/admin/login", "Admin account is already configured.");
+
+  let admin = await db.adminUser.findFirst({ orderBy: { createdAt: "asc" } });
+  if (admin) {
+    admin = await db.adminUser.update({
+      where: { id: admin.id },
+      data: { 
+        name: nameVal.sanitized, 
+        email: emailVal.sanitized, 
+        passwordHash: hashPassword(rawPassword) 
+      }
+    });
+  } else {
+    admin = await db.adminUser.create({
+      data: { 
+        name: nameVal.sanitized, 
+        email: emailVal.sanitized, 
+        passwordHash: hashPassword(rawPassword), 
+        role: "ADMIN" 
+      }
+    });
+  }
+
+  await createSession(admin.id, "ADMIN");
+  redirect("/admin");
+}
+
+/**
+ * 2. Admin Direct Login Server Action
+ */
+export async function adminLogin(formData) {
+  const rawEmail = formData.get("email")?.toString();
+  const rawPassword = formData.get("password")?.toString();
+
+  const emailVal = validateEmail(rawEmail);
+  if (!emailVal.isValid) fail("/admin/login", emailVal.error);
+
+  if (!rawPassword || rawPassword.trim() === "") {
+    fail("/admin/login", "Password is required");
+  }
+
+  const admin = await db.adminUser.findUnique({ where: { email: emailVal.sanitized } });
+  if (!admin || !verifyPassword(rawPassword, admin.passwordHash)) {
+    fail("/admin/login", "Incorrect email or password.");
+  }
+
+  await createSession(admin.id, "ADMIN");
+  redirect("/admin");
+}
+
+/**
+ * 3. Customer Registration Server Action
+ */
+export async function customerSignup(formData) {
+  const rawName = formData.get("name")?.toString();
+  const rawEmail = formData.get("email")?.toString();
+  const rawPhone = formData.get("phone")?.toString();
+  const rawPassword = formData.get("password")?.toString();
+  const rawConfirm = formData.get("confirmPassword")?.toString();
+  const agree = formData.get("agree") === "on";
+  const next = formData.get("next")?.toString();
+
+  // Full Name validation
+  const nameVal = validateFullName(rawName);
+  if (!nameVal.isValid) fail("/signup", nameVal.error);
+
+  // Email validation
+  const emailVal = validateEmail(rawEmail);
+  if (!emailVal.isValid) fail("/signup", emailVal.error);
+
+  // Mobile number validation (10 digits starting with 6, 7, 8, or 9)
+  const phoneVal = validatePhone(rawPhone);
+  if (!phoneVal.isValid) fail("/signup", phoneVal.error);
+
+  // Strong password validation
+  const passVal = validatePassword(rawPassword, true);
+  if (!passVal.isValid) fail("/signup", passVal.error);
+
+  // Confirm password matching
+  const confirmVal = validateConfirmPassword(rawPassword, rawConfirm);
+  if (!confirmVal.isValid) fail("/signup", confirmVal.error);
+
+  // Terms & Conditions checkbox
+  const termsVal = validateRequiredCheckbox(agree, "Terms of Use & Privacy Policy");
+  if (!termsVal.isValid) fail("/signup", termsVal.error);
+
+  // Duplicate checks
+  const exists = await db.customer.findFirst({
+    where: { OR: [{ email: emailVal.sanitized }, { phone: phoneVal.sanitized }] }
+  });
+  if (exists) {
+    fail("/signup", "An account with this email or mobile number already exists.");
+  }
+
+  const customer = await db.customer.create({
+    data: {
+      name: nameVal.sanitized,
+      email: emailVal.sanitized,
+      phone: phoneVal.sanitized,
+      passwordHash: hashPassword(rawPassword)
+    }
+  });
+
+  await createSession(customer.id, "CUSTOMER");
+  redirect(next?.startsWith("/") && !next.startsWith("//") ? next : "/account");
+}
+
+/**
+ * 4. Customer & Admin Universal Login Server Action
+ */
+export async function customerLogin(formData) {
+  const rawLogin = formData.get("login")?.toString();
+  const rawPassword = formData.get("password")?.toString();
+  const next = formData.get("next")?.toString();
+
+  const emailVal = validateEmail(rawLogin);
+  if (!emailVal.isValid) {
+    fail("/login", "Please enter a valid registered email address.");
+  }
+
+  if (!rawPassword || rawPassword.trim() === "") {
+    fail("/login", "Password is required.");
+  }
+
   const [admin, customer] = await Promise.all([
-    db.adminUser.findUnique({ where: { email: login }, select: { id: true, passwordHash: true } }),
-    db.customer.findFirst({ where: { email: { equals: login, mode: "insensitive" } }, select: { id: true, passwordHash: true } }),
+    db.adminUser.findUnique({ where: { email: emailVal.sanitized }, select: { id: true, passwordHash: true } }),
+    db.customer.findFirst({ where: { email: { equals: emailVal.sanitized, mode: "insensitive" } }, select: { id: true, passwordHash: true } })
   ]);
-  if (admin && verifyPassword(password, admin.passwordHash)) {
+
+  if (admin && verifyPassword(rawPassword, admin.passwordHash)) {
     await createSession(admin.id, "ADMIN");
     redirect("/admin");
   }
-  if (!customer || !verifyPassword(password, customer.passwordHash)) fail("/login", "Incorrect email or password.");
+
+  if (!customer || !verifyPassword(rawPassword, customer.passwordHash)) {
+    fail("/login", "Incorrect email or password.");
+  }
+
   await createSession(customer.id, "CUSTOMER");
   redirect(next?.startsWith("/") && !next.startsWith("//") ? next : "/account");
 }

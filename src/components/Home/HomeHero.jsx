@@ -22,7 +22,7 @@ export default function HomeHero({ content }) {
         </div>
 
         <div className="container-x relative max-md:py-8 md:h-full">
-          <div className="relative flex max-w-2xl flex-col text-white md:h-full md:justify-center">
+          <div className="relative flex max-w-3xl flex-col text-white md:h-full md:justify-center">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">
               {content.title}
             </h1>
@@ -38,11 +38,12 @@ export default function HomeHero({ content }) {
               ))}
             </div>
 
-            {/* Hero Search Bar with Live Suggestions (Exact PlatinumRx layout: id="hero-search", w-full md:w-[68%] lg:w-[60%]) */}
-            <div id="hero-search" className="mt-6 w-full md:w-[72%] lg:w-[64%] relative z-40">
+            {/* Hero Search Bar with Live Suggestions */}
+            <div id="hero-search" className="mt-6 w-full md:w-[90%] lg:w-[85%] xl:w-[80%] max-w-xl relative z-40">
               <SearchBox
                 variant="banner"
                 placeholder="Search your Medicines"
+                inputClassName="h-11 sm:h-12 w-full rounded-lg border border-[#E2E8F0] bg-white px-4 pl-10 sm:pl-11 pr-10 text-xs sm:text-sm text-[#171725] outline-none transition-all placeholder:text-transparent focus:border-[#FF6B5A] focus:ring-2 focus:ring-[#FF6B5A]/20 shadow-md [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
               />
             </div>
 
