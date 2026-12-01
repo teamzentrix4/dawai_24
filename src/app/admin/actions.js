@@ -353,8 +353,33 @@ export async function toggleProduct(formData) {
   refresh("/admin", "/admin/products", "/medicines", "/");
 }
 export async function deleteProduct(formData){const id=formData.get("id")?.toString();const used=await db.orderItem.count({where:{productId:id}});if(used)await db.product.update({where:{id},data:{active:false,stock:0}});else await db.product.delete({where:{id}});refresh("/admin","/admin/products","/medicines","/");}
-export async function createBanner(formData){await db.banner.create({data:{title:formData.get("title")?.toString(),imageUrl:formData.get("imageUrl")?.toString(),linkUrl:formData.get("linkUrl")?.toString()||null,placement:formData.get("placement")?.toString(),active:true}});refresh("/admin/content","/");}
-export async function deleteBanner(formData){await db.banner.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/content","/");}
+const bannerDate = value => { const text = value?.toString().trim(); return text ? new Date(text) : null; };
+const refreshBanners = () => {
+  refresh("/admin/content", "/", "/categories");
+  revalidatePath("/category/[slug]", "page");
+};
+export async function createBanner(formData){
+  const title=formData.get("title")?.toString().trim(),imageUrl=formData.get("imageUrl")?.toString().trim(),placement=formData.get("placement")?.toString();
+  if(!title||!imageUrl||!["HOME_HERO","HOME_PROMO","CATEGORY"].includes(placement)) return;
+  const banner=await db.banner.create({data:{title,imageUrl,linkUrl:formData.get("linkUrl")?.toString().trim()||null,placement,sortOrder:Math.max(0,Number(formData.get("sortOrder"))||0),active:formData.get("active")==="on",startsAt:bannerDate(formData.get("startsAt")),endsAt:bannerDate(formData.get("endsAt"))}});
+  refreshBanners();
+  redirect(`/admin/content/banners/${banner.id}`);
+}
+export async function updateBanner(formData){
+  const id=formData.get("id")?.toString(),title=formData.get("title")?.toString().trim(),imageUrl=formData.get("imageUrl")?.toString().trim(),placement=formData.get("placement")?.toString();
+  if(!id||!title||!imageUrl||!["HOME_HERO","HOME_PROMO","CATEGORY"].includes(placement)) return;
+  await db.banner.update({where:{id},data:{title,imageUrl,linkUrl:formData.get("linkUrl")?.toString().trim()||null,placement,sortOrder:Math.max(0,Number(formData.get("sortOrder"))||0),active:formData.get("active")==="on",startsAt:bannerDate(formData.get("startsAt")),endsAt:bannerDate(formData.get("endsAt"))}});
+  refreshBanners();
+  revalidatePath("/admin/content/banners/[id]","page");
+}
+export async function toggleBanner(formData){
+  const id=formData.get("id")?.toString(),active=formData.get("active")==="true";
+  if(!id) return;
+  await db.banner.updateMany({where:{id},data:{active}});
+  refreshBanners();
+  revalidatePath("/admin/content/banners/[id]","page");
+}
+export async function deleteBanner(formData){await db.banner.delete({where:{id:formData.get("id")?.toString()}});refreshBanners();}
 export async function updateOrderStatus(formData){
   if(!await getAdminSession()) return;
   const id=formData.get("id")?.toString();
@@ -382,6 +407,16 @@ export async function deleteCoupon(formData){await db.coupon.delete({where:{id:f
 export async function logoutAdmin(){await destroySession("ADMIN");redirect("/");}
 export async function saveAdminProfile(formData){const id=formData.get("id")?.toString(),name=formData.get("name")?.toString().trim(),email=formData.get("email")?.toString().trim().toLowerCase();if(!name||!email)return;if(id)await db.adminUser.update({where:{id},data:{name,email}});else await db.adminUser.create({data:{name,email,role:"ADMIN"}});refresh("/admin","/admin/settings");}
 export async function saveStoreSettings(formData){const values={FREE_DELIVERY_ABOVE:String(Math.max(0,Number(formData.get("freeDeliveryAbove"))||0)),DELIVERY_FEE:String(Math.max(0,Number(formData.get("deliveryFee"))||0))};await db.$transaction(Object.entries(values).map(([key,value])=>db.storeSetting.upsert({where:{key},update:{value},create:{key,value}})));refresh("/admin/settings","/cart","/checkout");}
-export async function createCmsEntry(formData){const type=formData.get("type")?.toString(),title=formData.get("title")?.toString().trim();if(!type||!title)return;const rawSlug=formData.get("slug")?.toString().trim();await db.cmsEntry.create({data:{type,title,slug:rawSlug?slugify(rawSlug):(["BLOG","POLICY","DISEASE","SALT","HEALTH_CONDITION","HELP_TOPIC"].includes(type)?slugify(title):null),subtitle:formData.get("subtitle")?.toString()||null,body:formData.get("body")?.toString()||null,badge:formData.get("badge")?.toString()||null,imageUrl:formData.get("imageUrl")?.toString()||null,linkUrl:formData.get("linkUrl")?.toString()||null,sortOrder:Number(formData.get("sortOrder")||0),active:formData.get("active")==="on"}});refresh("/admin/content","/","/blogs","/faqs");}
-export async function deleteCmsEntry(formData){await db.cmsEntry.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/content","/","/blogs","/faqs");}
-export async function toggleCmsEntry(formData){await db.cmsEntry.update({where:{id:formData.get("id")?.toString()},data:{active:formData.get("active")==="true"}});refresh("/admin/content","/","/blogs","/faqs");}
+const refreshCms = () => {
+  refresh("/admin/content","/","/blogs","/faqs","/help","/diseases","/salt","/health-condition");
+  for(const route of ["/blogs/[slug]","/policies/[slug]","/diseases/[slug]","/salt/[slug]","/health-condition/[slug]"]) revalidatePath(route,"page");
+};
+const cmsEntryData = formData => {
+  const type=formData.get("type")?.toString(),title=formData.get("title")?.toString().trim(),rawSlug=formData.get("slug")?.toString().trim();
+  if(!type||!title) return null;
+  return {type,title,slug:rawSlug?slugify(rawSlug):(["BLOG","POLICY","DISEASE","SALT","HEALTH_CONDITION","HELP_TOPIC"].includes(type)?slugify(title):null),subtitle:formData.get("subtitle")?.toString().trim()||null,body:formData.get("body")?.toString().trim()||null,badge:formData.get("badge")?.toString().trim()||null,imageUrl:formData.get("imageUrl")?.toString().trim()||null,linkUrl:formData.get("linkUrl")?.toString().trim()||null,active:formData.get("active")==="on"};
+};
+export async function createCmsEntry(formData){const data=cmsEntryData(formData);if(!data)return;const entry=await db.cmsEntry.create({data});refreshCms();redirect(`/admin/content/entries/${entry.id}`);}
+export async function updateCmsEntry(formData){const id=formData.get("id")?.toString(),data=cmsEntryData(formData);if(!id||!data)return;await db.cmsEntry.update({where:{id},data});refreshCms();revalidatePath("/admin/content/entries/[id]","page");}
+export async function deleteCmsEntry(formData){await db.cmsEntry.delete({where:{id:formData.get("id")?.toString()}});refreshCms();}
+export async function toggleCmsEntry(formData){await db.cmsEntry.update({where:{id:formData.get("id")?.toString()},data:{active:formData.get("active")==="true"}});refreshCms();revalidatePath("/admin/content/entries/[id]","page");}

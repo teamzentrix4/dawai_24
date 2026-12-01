@@ -76,6 +76,7 @@ const DEFAULT_MEDICINE_BANNERS = [
 export default function HomeBannerCarousel({ slides = [] }) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [failedImages, setFailedImages] = useState({});
   const timerRef = useRef(null);
 
   // Merge database slides with curated medicine cards to guarantee full 3+ slides (6+ medicine cards)
@@ -164,14 +165,19 @@ export default function HomeBannerCarousel({ slides = [] }) {
                       href={item.linkUrl || "/medicines"}
                       className="group relative block w-full aspect-[2.4/1] sm:aspect-[2.35/1] md:aspect-[2.45/1] overflow-hidden rounded-[16px] sm:rounded-[20px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.14)] transition-all duration-300"
                     >
-                      {item.isFullBanner !== false ? (
+                      {item.isFullBanner !== false ? (failedImages[item.id] ? (
+                        <div className="grid size-full place-items-center bg-gradient-to-r from-[#243b83] to-[#526bd0] px-6 text-center">
+                          <div><p className="text-lg font-black text-white sm:text-xl">{item.title}</p><p className="mt-1 text-sm font-semibold text-white/75">Explore Dawai24</p></div>
+                        </div>
+                      ) : (
                         <img
                           src={item.imageUrl}
                           alt={item.title || "Medicine Banner"}
+                          onError={() => setFailedImages(current => ({ ...current, [item.id]: true }))}
                           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                           loading={pIdx === 0 ? "eager" : "lazy"}
                         />
-                      ) : (
+                      )) : (
                         <div className={`relative w-full h-full bg-gradient-to-r ${item.bgGradient || "from-[#F8FAFC] to-[#EFF6FF]"} p-4 sm:p-5 md:p-6 flex items-center justify-between overflow-hidden border border-[#E2E8F0]`}>
                           {/* Left: Medicine Info */}
                           <div className="relative z-10 max-w-[62%] sm:max-w-[65%] flex flex-col justify-center h-full">

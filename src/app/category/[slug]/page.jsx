@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import CategorySearchBar from "@/components/Common/CategorySearchBar";
 import { db } from "@/lib/db";
 import { isPendingCategory, publicCategoryFilter } from "@/lib/productWizard";
+import StorefrontBannerStrip from "@/components/Common/StorefrontBannerStrip";
 
 export const dynamic = "force-dynamic";
 
@@ -12,14 +13,16 @@ const subcategoryIcons = [Boxes, Package, Stethoscope, HeartPulse, Grid2X2, Spar
 
 export default async function CategoryPage({ params }) {
   const { slug } = await params;
-  const category = await db.category.findUnique({
-    where: { slug },
-    include: { subcategories: { where: publicCategoryFilter, orderBy: { sortOrder: "asc" } } },
-  });
+  const now = new Date();
+  const [category, banners] = await Promise.all([
+    db.category.findUnique({ where: { slug }, include: { subcategories: { where: publicCategoryFilter, orderBy: { sortOrder: "asc" } } } }),
+    db.banner.findMany({ where: { active: true, placement: "CATEGORY", AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }] }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
+  ]);
 
   if (!category || !category.active || isPendingCategory(category)) notFound();
 
-  return (
+  return <>
+    <StorefrontBannerStrip banners={banners}/>
     <main className="container-x pb-16 pt-5 md:pt-8 space-y-4">
       {/* Search Bar for this category */}
       <CategorySearchBar />
@@ -58,5 +61,5 @@ export default async function CategoryPage({ params }) {
         <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-sm text-slate-500">No subcategories are available in {category.name} yet.</div>
       )}
     </main>
-  );
+  </>;
 }

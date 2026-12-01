@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
+import { SITE_CONFIG } from "@/lib/config";
 
 export default function RelatedMedicationCard({ saltName, saltSlug }) {
   const router = useRouter();
@@ -268,7 +269,7 @@ export default function RelatedMedicationCard({ saltName, saltSlug }) {
           </div>
         </div>
         <a
-          href="https://wa.me/919606973757"
+          href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(SITE_CONFIG.whatsappDefaultMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="px-2.5 py-1 bg-[#25D366] text-white text-[11px] font-[600] rounded hover:bg-[#1ebc59] transition-colors"

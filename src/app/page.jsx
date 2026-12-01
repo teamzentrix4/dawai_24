@@ -7,6 +7,7 @@ import HomeAdvantage from "@/components/Home/HomeAdvantage";
 import HomeTestimonials from "@/components/Home/HomeTestimonials";
 import HomeNews from "@/components/Home/HomeNews";
 import HomeKnowMore from "@/components/Home/HomeKnowMore";
+import StorefrontBannerStrip from "@/components/Common/StorefrontBannerStrip";
 import { db } from "@/lib/db";
 import { publicCategoryFilter } from "@/lib/productWizard";
 
@@ -17,14 +18,17 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
+  const now = new Date();
   const [categories, banners, cms] = await Promise.all([
     db.category.findMany({ where: publicCategoryFilter, include: { subcategories: { where: publicCategoryFilter, orderBy: { sortOrder: "asc" } } }, orderBy: { sortOrder: "asc" } }),
-    db.banner.findMany({ where: { active: true, placement: "HOME_PROMO" }, orderBy: { sortOrder: "asc" } }),
+    db.banner.findMany({ where: { active: true, AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }] }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
     db.cmsEntry.findMany({ where: { active: true, type: { in: ["HOME_HERO","QUICK_ACTION","WHY_FEATURE","ADVANTAGE","TESTIMONIAL","NEWS","KNOW_MORE","FAQ"] } }, orderBy: { sortOrder: "asc" } }),
   ]);
   const content = (type) => cms.filter((x) => x.type === type);
+  const bannerGroup = (placement) => banners.filter((banner) => banner.placement === placement);
   return (
     <div className="flex flex-col min-h-screen bg-white">
+      <StorefrontBannerStrip banners={bannerGroup("HOME_HERO")} />
       {/* 1. Hero Section (Blue gradient banner with Doctor Approved pills + Search + Ambassador image) */}
       <HomeHero content={content("HOME_HERO")[0]} />
 
@@ -32,7 +36,7 @@ export default async function HomePage() {
       <HomeQuickActions actions={content("QUICK_ACTION")} />
 
       {/* 3. Promotional Carousel Banners */}
-      <HomeBannerCarousel slides={banners} />
+      <HomeBannerCarousel slides={bannerGroup("HOME_PROMO")} />
 
       {/* 4. Why Choose Substitute (Perception card + Same Composition + Certified Mfg + 60% Savings) */}
       <HomeWhySubstitute features={content("WHY_FEATURE")} />
