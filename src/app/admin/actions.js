@@ -357,6 +357,7 @@ export async function updateOrderStatus(formData){
   if(!id||!statuses.includes(status)) return;
   await db.order.updateMany({where:{id},data:{status}});
   refresh("/admin","/admin/orders");
+  revalidatePath("/admin/orders/[id]","page");
 }
 export async function updatePrescriptionStatus(formData){
   const auth=await getAdminSession();
@@ -368,6 +369,7 @@ export async function updatePrescriptionStatus(formData){
   if(!id||!statuses.includes(status)) return;
   await db.prescription.updateMany({where:{id},data:{status,notes,reviewedBy:auth.user.email}});
   refresh("/admin","/admin/prescriptions");
+  revalidatePath("/admin/prescriptions/[id]","page");
 }
 export async function createCoupon(formData){await db.coupon.create({data:{code:formData.get("code")?.toString().toUpperCase(),type:formData.get("type")?.toString(),value:Number(formData.get("value")),minOrderValue:Number(formData.get("minOrderValue")||0),active:true}});refresh("/admin/marketing");}
 export async function deleteCoupon(formData){await db.coupon.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/marketing");}

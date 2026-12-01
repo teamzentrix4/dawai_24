@@ -1,10 +1,11 @@
 
 import { db } from "@/lib/db";
 import PageHeader from "@/components/Admin/PageHeader";
+import ClickableTableRow from "@/components/Admin/ClickableTableRow";
 
 export const dynamic = "force-dynamic";
 
-export default async function Support() {
+export default async function Enquiries() {
   const rows = await db.contactInquiry.findMany({
     orderBy: {
       createdAt: "desc",
@@ -14,7 +15,7 @@ export default async function Support() {
   return (
     <section className="space-y-6">
       <PageHeader
-        title="Support Enquiries"
+        title="Enquiries"
         description="Messages submitted from the storefront contact form."
       />
 
@@ -47,9 +48,10 @@ export default async function Support() {
 
               <tbody className="divide-y divide-slate-100">
                 {rows.map((row, index) => (
-                  <tr
+                  <ClickableTableRow
                     key={row.id}
-                    className="transition-colors hover:bg-slate-50"
+                    href={`/admin/support/${row.id}`}
+                    label={`Open enquiry from ${row.name}`}
                   >
                     <td className="px-6 py-4 text-sm text-slate-500">
                       {index + 1}
@@ -76,7 +78,7 @@ export default async function Support() {
                     <td className="whitespace-nowrap px-6 py-4 text-xs text-slate-500">
                       {row.createdAt.toLocaleString("en-IN")}
                     </td>
-                  </tr>
+                  </ClickableTableRow>
                 ))}
               </tbody>
             </table>
@@ -84,7 +86,7 @@ export default async function Support() {
         ) : (
           <div className="p-12 text-center">
             <p className="text-sm font-medium text-slate-600">
-              No support enquiries yet.
+              No enquiries yet.
             </p>
             <p className="mt-1 text-xs text-slate-400">
               New customer enquiries will appear here.

@@ -1,6 +1,7 @@
 
 import { db } from "@/lib/db";
 import DataPage from "@/components/Admin/DataPage";
+import ClickableTableRow from "@/components/Admin/ClickableTableRow";
 
 export const dynamic = "force-dynamic";
 
@@ -57,9 +58,10 @@ export default async function Page() {
             <tbody className="divide-y divide-slate-100">
               {customers.length > 0 ? (
                 customers.map((customer, index) => (
-                  <tr
+                  <ClickableTableRow
                     key={customer.id}
-                    className="transition hover:bg-violet-50/40"
+                    href={`/admin/customers/${customer.id}`}
+                    label={`Open details for ${customer.name || "customer"}`}
                   >
                     <td className="px-6 py-4 text-sm text-slate-500">
                       {index + 1}
@@ -88,7 +90,7 @@ export default async function Page() {
                         <span className="text-slate-400">Not provided</span>
                       )}
                     </td>
-                  </tr>
+                  </ClickableTableRow>
                 ))
               ) : (
                 <tr>

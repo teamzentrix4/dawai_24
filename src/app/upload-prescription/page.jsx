@@ -11,7 +11,6 @@ import {
   PhoneCall, 
   CheckCheck,
   Sparkles,
-  ArrowRight
 } from "lucide-react";
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import { useStore } from "@/lib/store";
@@ -22,11 +21,13 @@ const OK = ["image/jpeg", "image/png", "application/pdf"];
 export default function UploadPrescription() {
   const { toast } = useStore();
   const input = useRef(null);
+  const submittingRef = useRef(false);
   const [file, setFile] = useState(null);
   const [url, setUrl] = useState("");
   const [err, setErr] = useState("");
   const [drag, setDrag] = useState(false);
   const [done, setDone] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", notes: "" });
 
   useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
@@ -51,16 +52,25 @@ export default function UploadPrescription() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const formElement = e.currentTarget;
+    if (submittingRef.current) return;
     if (!file) return setErr("Please upload or take a photo of your prescription.");
     if (form.name.trim().length < 2) return setErr("Please enter your name.");
     if (!/^[6-9]\d{9}$/.test(form.phone)) return setErr("Please enter a valid 10-digit mobile number.");
+    submittingRef.current = true;
+    setSubmitting(true);
     setErr("");
     try {
       const fileUrl = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
       const response=await fetch("/api/prescriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customerName:form.name,customerPhone:form.phone,notes:form.notes,fileUrl})});
-      if(!response.ok) throw new Error("Prescription could not be submitted.");
+      if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"Prescription could not be submitted.");}
       setDone(true); toast("Prescription received! A verified pharmacist will call you.", "success");
-    } catch(error){setErr(error.message);}
+    } catch(error){
+      delete formElement.dataset.submitting;
+      submittingRef.current=false;
+      setSubmitting(false);
+      setErr(error.message);
+    }
   };
 
   return (
@@ -95,6 +105,8 @@ export default function UploadPrescription() {
               <div className="pt-2 flex justify-center gap-3">
                 <button
                   onClick={() => {
+                    submittingRef.current = false;
+                    setSubmitting(false);
                     setDone(false);
                     remove();
                   }}
@@ -111,7 +123,7 @@ export default function UploadPrescription() {
             <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
               
               {/* Upload Dropzone Form */}
-              <form onSubmit={submit} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#ECEEF2] shadow-xs space-y-6">
+              <form onSubmit={submit} aria-busy={submitting} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#ECEEF2] shadow-xs space-y-6">
                 
                 {/* Drag and drop zone */}
                 <div>
@@ -209,9 +221,11 @@ export default function UploadPrescription() {
 
                 <button
                   type="submit"
-                  className="btn btn-primary w-full py-3.5 text-[15px] font-bold shadow-md tracking-wide"
+                  disabled={submitting}
+                  data-pending-label="Submitting prescription..."
+                  className="btn btn-primary w-full py-3.5 text-[15px] font-bold shadow-md tracking-wide disabled:cursor-wait disabled:opacity-70"
                 >
-                  Continue & Request Pharmacist Call <ArrowRight size={16} />
+                  {submitting ? "Submitting prescription..." : "Continue & Request Pharmacist Call"}
                 </button>
               </form>
 

@@ -6,6 +6,7 @@ import {
 import CategoryRowActions from "@/components/Admin/CategoryRowActions";
 import { db } from "@/lib/db";
 import CategoryControls from "@/components/Admin/CategoryControls";
+import ClickableTableRow from "@/components/Admin/ClickableTableRow";
 import { DeleteButton } from "@/components/Admin/FormControls";
 import {
     deleteCategory,
@@ -86,7 +87,7 @@ export default async function Categories({ searchParams }) {
 
                             <tbody className="divide-y divide-slate-100">
                                 {filteredRows.map((c) => (
-                                    <tr key={c.id} className="hover:bg-slate-50/70">
+                                    <ClickableTableRow key={c.id} href={`/admin/categories/${c.id}`} label={`Open details for ${c.name}`}>
 
                                         <td className="px-5 py-4">
                                             <div className="grid size-12 place-items-center overflow-hidden rounded-xl bg-slate-50 text-[#7b2cbf]">
@@ -164,7 +165,7 @@ export default async function Categories({ searchParams }) {
                                             </div>
                                         </td>
 
-                                    </tr>
+                                    </ClickableTableRow>
                                 ))}
                             </tbody>
                         </table>

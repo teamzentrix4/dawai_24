@@ -18,6 +18,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { DeleteButton } from "./FormControls";
+import ClickableTableRow from "./ClickableTableRow";
 
 const FILTERS = [
   { key: "all", label: "Total products", shortLabel: "All products", description: "Complete product catalogue", icon: Package, tone: "violet" },
@@ -129,7 +130,7 @@ export default function ProductTable({ products, counts, total, query, filter, p
           <thead className="bg-slate-50/70 text-[11px] uppercase tracking-wider text-slate-500">
             <tr>{["Product", "SKU", "Category", "Pricing", "Stock", "Status", "Actions"].map((heading) => <th key={heading} className="px-5 py-3 font-bold">{heading}</th>)}</tr>
           </thead>
-          <tbody>{products.map((product) => <tr key={product.id} className="border-t border-slate-100 transition hover:bg-slate-50/60">
+          <tbody>{products.map((product) => <ClickableTableRow key={product.id} href={`/admin/products/${product.id}`} label={`Open details for ${product.name}`} className="border-t border-slate-100">
             <td className="px-5 py-4"><div className="flex items-center gap-3">
               <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl border bg-slate-50">
                 {product.imageUrl ? <img src={product.imageUrl} alt="" loading="lazy" className="size-full object-contain"/> : <PackageOpen size={18} className="text-slate-300"/>}
@@ -146,7 +147,7 @@ export default function ProductTable({ products, counts, total, query, filter, p
               <Link prefetch={false} href={`/admin/products/${product.id}/edit`} title="Edit" className="rounded-lg p-2 text-[#7b2cbf] hover:bg-violet-50"><Edit3 size={16}/></Link>
               <form action={deleteAction}><input type="hidden" name="id" value={product.id}/><DeleteButton label=""/></form>
             </div></td>
-          </tr>)}</tbody>
+          </ClickableTableRow>)}</tbody>
         </table>
       </div> : <div className="p-14 text-center">
         <PackageOpen className="mx-auto text-slate-300" size={34}/>

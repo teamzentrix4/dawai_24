@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Filter, PackageOpen, Search, X } from "lucide-react";
 import { db } from "@/lib/db";
 import AutoFilterForm from "@/components/Admin/AutoFilterForm";
+import ClickableTableRow from "@/components/Admin/ClickableTableRow";
 import { updateOrderStatus } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -152,7 +153,7 @@ export default async function OrdersPage({ searchParams }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {orders.map(order => <tr key={order.id} className="align-top transition hover:bg-slate-50/70">
+            {orders.map(order => <ClickableTableRow key={order.id} href={`/admin/orders/${order.id}`} label={`Open order ${order.orderNumber}`} className="align-top">
               <td className="whitespace-nowrap px-5 py-4">
                 <b className="text-slate-900">{order.orderNumber}</b>
                 <p className="mt-1 text-xs text-slate-500">{order.createdAt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</p>
@@ -192,7 +193,7 @@ export default async function OrdersPage({ searchParams }) {
                   <button type="submit" data-pending-label="Updating..." className="h-9 rounded-lg bg-[#7b2cbf] px-3 text-xs font-bold text-white hover:bg-[#6922a5]">Update</button>
                 </form>
               </td>
-            </tr>)}
+            </ClickableTableRow>)}
           </tbody>
         </table>
       </div> : <div className="p-16 text-center">

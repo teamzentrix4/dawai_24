@@ -7,7 +7,7 @@ import { BarChart3, Bell, Boxes, Check, ChevronDown, Clock3, FileText, LayoutDas
 import { logoutAdmin } from "@/app/admin/actions";
 import SubmissionGuard from "@/components/Common/SubmissionGuard";
 
-const nav = [["Dashboard", "/admin", LayoutDashboard], ["Products", "/admin/products", Package], ["Categories", "/admin/categories", Boxes], ["Orders", "/admin/orders", ReceiptText], ["Prescriptions", "/admin/prescriptions", PackageCheck], ["Customers", "/admin/customers", Users], ["Support", "/admin/support", Bell], ["Banners & Content", "/admin/content", FileText], ["Marketing", "/admin/marketing", Megaphone], ["Reports", "/admin/reports", BarChart3], ["Settings", "/admin/settings", Settings]];
+const nav = [["Dashboard", "/admin", LayoutDashboard], ["Products", "/admin/products", Package], ["Categories", "/admin/categories", Boxes], ["Orders", "/admin/orders", ReceiptText], ["Prescriptions", "/admin/prescriptions", PackageCheck], ["Customers", "/admin/customers", Users], ["Enquiries", "/admin/support", Bell], ["Banners & Content", "/admin/content", FileText], ["Marketing", "/admin/marketing", Megaphone], ["Reports", "/admin/reports", BarChart3], ["Settings", "/admin/settings", Settings]];
 const eventIcons = { order: ShoppingBag, prescription: PackageCheck, customer: UserRound, contact: Bell, stock: TriangleAlert };
 
 export default function AdminShell({ children, notifications, admin = {} }) {
