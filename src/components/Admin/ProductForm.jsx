@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, ImageIcon, IndianRupee, Layers, Package, Plus, Save, Search, Text, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ClipboardCheck, ImageIcon, IndianRupee, Layers, Package, Plus, Save, Search, Text, Trash2, Upload } from "lucide-react";
 import PageHeader from "./PageHeader";
 import { categoryVerificationOptions, discountPercent, isPendingCategory, productSteps, productStockOptions, suggestedProductSlug, validateProduct, validProductUrl } from "@/lib/productWizard";
 
@@ -90,6 +90,7 @@ function Preview({ name, brand, image, mrp, price }) {
 export default function ProductForm({ categories, action, product, headerAction }) {
   const [values, setValues] = useState(() => startingValues(product));
   const [step, setStep] = useState(0);
+  const [furthestStep, setFurthestStep] = useState(product ? lastStep : 0);
   const [returnToReview, setReturnToReview] = useState(false);
   const [slugEdited, setSlugEdited] = useState(Boolean(product));
   const [savedSlug, setSavedSlug] = useState(product?.slug ?? "");
@@ -138,6 +139,11 @@ export default function ProductForm({ categories, action, product, headerAction 
     setFocusField("heading");
   }
 
+  function openStep(index) {
+    if (index > furthestStep || pending) return;
+    move(index, step === lastStep || returnToReview);
+  }
+
   function showErrors(nextErrors) {
     setErrors(nextErrors);
     const first = [...Object.keys(fieldLabels), "active"].find(key => key === "gallery_images"
@@ -155,7 +161,29 @@ export default function ProductForm({ categories, action, product, headerAction 
   function nextStep() {
     const invalid = Object.fromEntries(Object.entries(validateProduct(values, categories, { existingSlug: savedSlug })).filter(([key]) => key.split(".")[0] in current.fields));
     if (Object.keys(invalid).length) showErrors(invalid);
-    else move(returnToReview ? lastStep : step + 1);
+    else {
+      const next = returnToReview ? lastStep : step + 1;
+      setFurthestStep(previous => Math.max(previous, next));
+      move(next, returnToReview);
+    }
+  }
+
+  function uploadMainImage(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!new Set(["image/jpeg", "image/png", "image/webp"]).has(file.type)) {
+      setErrors(previous => ({ ...previous, image_url: "Upload a JPG, PNG or WEBP image." }));
+      return;
+    }
+    if (file.size > 1.5 * 1024 * 1024) {
+      setErrors(previous => ({ ...previous, image_url: "Image must be 1.5 MB or smaller." }));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === "string" && change("image_url", reader.result);
+    reader.onerror = () => setErrors(previous => ({ ...previous, image_url: "Could not read this image. Choose another file." }));
+    reader.readAsDataURL(file);
   }
 
   async function save(intent) {
@@ -240,9 +268,11 @@ export default function ProductForm({ categories, action, product, headerAction 
 
     <ol aria-label="Product form progress" className="mb-5 flex gap-1.5 rounded-xl border border-slate-200 bg-white p-3 sm:grid sm:grid-cols-7 sm:gap-2">
       {shortTitles.map((title, index) => <li key={title} aria-current={index === step ? "step" : undefined} className="min-w-0 flex-1">
-        <div className={"h-1.5 rounded-full " + (index <= step ? "bg-[#7b2cbf]" : "bg-slate-100")} />
-        <span className={"mt-2 hidden truncate text-xs sm:block " + (index === step ? "font-extrabold text-[#7b2cbf]" : "font-medium text-slate-500")}>{index + 1}. {title}</span>
-        <span className="sr-only sm:hidden">{index + 1}. {title}</span>
+        <button type="button" disabled={index > furthestStep || pending} onClick={() => openStep(index)} aria-label={`Open step ${index + 1}: ${title}`} className="block w-full text-left outline-none disabled:cursor-not-allowed">
+          <span className={"block h-1.5 rounded-full transition " + (index <= furthestStep ? "bg-[#7b2cbf]" : "bg-slate-100")} />
+          <span className={"mt-2 hidden truncate text-xs sm:block " + (index === step ? "font-extrabold text-[#7b2cbf]" : index <= furthestStep ? "font-semibold text-slate-700 hover:text-[#7b2cbf]" : "font-medium text-slate-400")}>{index + 1}. {title}</span>
+          <span className="sr-only sm:hidden">{index + 1}. {title}</span>
+        </button>
       </li>)}
     </ol>
 
@@ -289,7 +319,18 @@ export default function ProductForm({ categories, action, product, headerAction 
             </>}
 
             {step === 4 && <>
-              {field("image_url", { wide: true, placeholder: "https://example.com/product.jpg", inputMode: "url" })}
+              <div className="space-y-4 sm:col-span-2">
+                <div className="rounded-2xl border border-dashed border-violet-200 bg-violet-50/40 p-5">
+                  <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                    <div><h3 className="text-sm font-extrabold text-slate-800">Upload main product image</h3><p className="mt-1 text-xs text-slate-500">JPG, PNG or WEBP · Maximum 1.5 MB</p></div>
+                    <label htmlFor="product-image-upload" className={primary + " cursor-pointer"}><Upload size={16}/>{values.image_url.startsWith("data:image/") ? "Replace image" : "Choose image"}</label>
+                    <input id="product-image-upload" type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadMainImage} className="sr-only"/>
+                  </div>
+                  {values.image_url.startsWith("data:image/") && <div className="mt-4 flex items-center gap-4 rounded-xl border border-emerald-200 bg-white p-3"><div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg border bg-slate-50"><Photo url={values.image_url} label="Uploaded product"/></div><div className="min-w-0 flex-1"><p className="text-sm font-bold text-emerald-700">Image ready to save</p><p className="mt-1 text-xs text-slate-500">It will be stored with this product and used on the storefront.</p></div><button type="button" onClick={() => change("image_url", "")} className="rounded-lg p-2 text-red-600 hover:bg-red-50" aria-label="Remove uploaded image"><Trash2 size={17}/></button></div>}
+                  {errors.image_url && <p className="mt-3 text-xs font-medium text-red-700">{errors.image_url}</p>}
+                </div>
+                {!values.image_url.startsWith("data:image/") && <div><div className="mb-2 flex items-center gap-3"><span className="h-px flex-1 bg-slate-200"/><span className="text-xs font-bold uppercase tracking-wider text-slate-400">Or use an image URL</span><span className="h-px flex-1 bg-slate-200"/></div>{field("image_url", { wide: true, placeholder: "https://example.com/product.jpg", inputMode: "url" })}</div>}
+              </div>
               <div className="space-y-3 border-t border-slate-100 pt-4 sm:col-span-2">
                 <h3 className="text-sm font-extrabold">Gallery images</h3>
                 {values.gallery_images.map((value, index) => {

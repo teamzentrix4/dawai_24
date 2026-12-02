@@ -35,6 +35,7 @@ export const discountPercent = (mrp, price) => Number(mrp) > 0 && price !== "" &
   ? String(Math.round((1 - Number(price) / Number(mrp)) * 100)) : "";
 
 export function validProductUrl(value, allowLocal = false) {
+  if (allowLocal && /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(value)) return true;
   if (allowLocal && /^\/(?![\\/])[^\\\s]*$/.test(value)) return true;
   if (!/^https?:\/\//i.test(value)) return false;
   try {
