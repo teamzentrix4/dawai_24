@@ -12,6 +12,7 @@ import {
   Wallet,
   ShoppingCart,
   LayoutDashboard,
+  LogIn,
   LogOut
 } from "lucide-react";
 import Logo from "@/components/Common/Logo";
@@ -138,21 +139,23 @@ export default function Header({ initialCategories = [] }) {
 
           {/* Right section: Wallet, Cart, Login */}
           <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
-            {/* Wallet / Offers Icon */}
-            <button
-              onClick={() => {
-                if (!auth.customer && !user) {
-                  router.push("/login?next=/account/wallet");
-                  return;
-                }
-                router.push("/account/wallet");
-              }}
-              className="flex size-9 items-center justify-center rounded-full text-[#171725] transition-colors hover:bg-gray-100 hover:text-black sm:size-10"
-              aria-label="Open wallet"
-              title="Open wallet"
-            >
-              <Wallet size={20} strokeWidth={1.8} />
-            </button>
+            {/* The wallet belongs to customer accounts. Keep it out of the admin storefront preview. */}
+            {auth.loaded && !auth.admin && (
+              <button
+                onClick={() => {
+                  if (!auth.customer && !user) {
+                    router.push("/login?next=/account/wallet");
+                    return;
+                  }
+                  router.push("/account/wallet");
+                }}
+                className="flex size-9 items-center justify-center rounded-full text-[#171725] transition-colors hover:bg-gray-100 hover:text-black sm:size-10"
+                aria-label="Open wallet"
+                title="Open wallet"
+              >
+                <Wallet size={20} strokeWidth={1.8} />
+              </button>
+            )}
 
             {/* Cart Icon with badge */}
             <button
@@ -186,9 +189,12 @@ export default function Header({ initialCategories = [] }) {
             ) : auth.loaded ? (
               <Link
                 href="/login"
-                className="hidden px-5 py-2 text-[14px] font-semibold text-[#FF6B5A] bg-[#FFF1EF] hover:bg-[#FFE5E1] active:bg-[#FFD8D3] rounded-full transition-colors tracking-wide sm:inline-flex"
+                aria-label="Login"
+                title="Login"
+                className="grid size-9 place-items-center rounded-full bg-[#FFF1EF] text-[#FF6B5A] transition-colors hover:bg-[#FFE5E1] active:bg-[#FFD8D3] sm:inline-flex sm:h-10 sm:w-auto sm:px-5 sm:text-[14px] sm:font-semibold sm:tracking-wide"
               >
-                Login
+                <LogIn size={18} className="sm:hidden" />
+                <span className="hidden sm:inline">Login</span>
               </Link>
             ) : <div className="hidden h-10 w-20 animate-pulse rounded-full bg-slate-100 sm:block"/>}
           </div>
