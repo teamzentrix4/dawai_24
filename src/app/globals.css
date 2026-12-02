@@ -23,9 +23,12 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
+  max-width: 100%;
   background: #F8F9FA;
   color: #171725;
   overflow-x: hidden;

@@ -27,7 +27,7 @@ export const publicProductFilter = {
 export function canPublishProduct(product) {
   const { category, subcategory, sku, mrp, price } = product;
   return Boolean(sku?.trim() && category?.active && !isPendingCategory(category)
-    && (!subcategory || (subcategory.active && !isPendingCategory(subcategory)))
+    && subcategory?.active && !isPendingCategory(subcategory)
     && mrp != null && price != null && Number(price) >= 0 && Number(mrp) >= Number(price));
 }
 export const stockStatus = quantity => Number(quantity) === 0 ? "Out of stock" : Number(quantity) <= 5 ? "Low stock" : "In stock";
@@ -48,19 +48,24 @@ export function validProductUrl(value, allowLocal = false) {
 
 export function validateProduct(values, categories, { publishing = false, existingSlug = "" } = {}) {
   const errors = {};
-  if (!values.product_name.trim()) errors.product_name = "Enter a product name.";
-  if (publishing && !values.sku.trim()) errors.sku = "Enter a SKU.";
+  if (!values.product_name.trim()) errors.product_name = "Product name is required.";
+  if (publishing && !values.sku.trim()) errors.sku = "SKU is required to publish.";
   if (values.slug.trim() && values.slug !== existingSlug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.slug.trim())) errors.slug = "Use lowercase letters, numbers and single hyphens.";
   if (values.brand.trim() && !slugifyProduct(values.brand)) errors.brand = "Enter a brand with at least one letter or number.";
   const category = categories.find(item => item.id === values.category);
   const subcategory = category?.subcategories.find(item => item.id === values.subcategory);
-  if (!category && (values.category || publishing)) errors.category = "Select a category.";
+  if (!category && (values.category || publishing)) errors.category = "Category is required.";
   else if (publishing && (!category.active || isPendingCategory(category))) errors.category = "Select an active catalogue category to publish.";
   if (values.subcategory && !subcategory) errors.subcategory = "Select a subcategory from the chosen category.";
-  else if (publishing && subcategory && (!subcategory.active || isPendingCategory(subcategory))) errors.subcategory = "Select an active subcategory or leave this blank.";
+  else if (publishing && category && !values.subcategory) errors.subcategory = "Subcategory is required to publish.";
+  else if (publishing && subcategory && (!subcategory.active || isPendingCategory(subcategory))) errors.subcategory = "Select an active catalogue subcategory to publish.";
 
   for (const field of ["mrp", "selling_price"]) {
     if (!values[field].trim() && !publishing) continue;
+    if (publishing && !values[field].trim()) {
+      errors[field] = `${field === "mrp" ? "MRP" : "Selling price"} is required to publish.`;
+      continue;
+    }
     if (!/^\d+(?:\.\d{1,2})?$/.test(values[field].trim()) || Number(values[field]) > 99999999.99) {
       errors[field] = "Enter a non-negative price with up to two decimal places.";
     }
@@ -69,7 +74,7 @@ export function validateProduct(values, categories, { publishing = false, existi
   if (values.discount && (!/^\d+(?:\.\d{1,2})?$/.test(values.discount) || Number(values.discount) > 100)) errors.discount = "Enter a percentage from 0 to 100.";
   if (values.category_status && !categoryVerificationOptions.includes(values.category_status)) errors.category_status = "Select a supported category verification value.";
   if (values.stock_status && !productStockOptions.includes(values.stock_status)) errors.stock_status = "Select a supported stock status.";
-  if (!/^\d+$/.test(values.stock.trim()) || Number(values.stock) > 2147483647) errors.stock = "Enter a non-negative whole number.";
+  if (values.stock.trim() && (!/^\d+$/.test(values.stock.trim()) || Number(values.stock) > 2147483647)) errors.stock = "Enter a non-negative whole number.";
 
   for (const field of ["image_url", "source_url", "category_source_url"]) {
     if (values[field].trim() && !validProductUrl(values[field].trim(), field === "image_url")) errors[field] = "Enter a valid HTTP or HTTPS URL.";

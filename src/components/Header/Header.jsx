@@ -70,12 +70,12 @@ export default function Header({ initialCategories = [] }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.06)] border-b border-[#F0F2F5]">
+      <header className="sticky top-0 z-50 w-full max-w-full bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.06)] border-b border-[#F0F2F5]">
         {/* Top Navbar Bar */}
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-4">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1360px] min-w-0 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           
           {/* Left section: Hamburger (Mobile) + Logo + Delivering to */}
-          <div className="flex items-center gap-3 md:gap-5 shrink-0">
+          <div className="flex min-w-0 flex-1 items-center gap-2 md:flex-none md:gap-5">
             <button
               onClick={() => setMobileMenuOpen(true)}
               className="md:hidden p-1.5 text-gray-700 hover:text-gray-900 rounded-lg hover:bg-gray-100 cursor-pointer"
@@ -85,7 +85,8 @@ export default function Header({ initialCategories = [] }) {
             </button>
 
             {/* Logo */}
-            <Logo width={36} height={36} />
+            <span className="md:hidden"><Logo width={32} height={32} showText={false} /></span>
+            <span className="hidden md:inline-flex"><Logo width={36} height={36} /></span>
 
             {/* Vertical Divider */}
             <div className="hidden sm:block h-7 w-[1px] bg-[#E2E4E8]" />
@@ -93,23 +94,23 @@ export default function Header({ initialCategories = [] }) {
             {/* Delivering to Selector (Visible in header on desktop when not scrolled, or always unless replaced by search) */}
             <button
               onClick={openLocationModal}
-              className={`flex items-center gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-100/80 transition-colors group cursor-pointer border border-transparent hover:border-slate-200 ${
+              className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-transparent px-1 py-1.5 text-left transition-colors hover:border-slate-200 hover:bg-slate-100/80 md:flex-none md:gap-2 md:px-2 ${
                 !isHomePage && isScrolled ? "hidden xl:flex" : ""
               }`}
               title="Change Delivery Location"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#FFF1EF] flex items-center justify-center text-[#FF6B5A] group-hover:scale-105 transition-transform shrink-0">
+              <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF1EF] text-[#FF6B5A] transition-transform group-hover:scale-105 min-[370px]:flex">
                 <MapPin 
                   size={18} 
                   className="stroke-[2.2]" 
                 />
               </div>
-              <div className="flex flex-col leading-tight">
+              <div className="flex min-w-0 flex-col leading-tight">
                 <span className="text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wider">
                   Delivering to
                 </span>
                 <div className="flex items-center gap-1 text-[13px] text-[#171725] font-bold">
-                  <span className="truncate max-w-[140px] sm:max-w-[200px]">
+                  <span className="max-w-[72px] truncate min-[380px]:max-w-[100px] sm:max-w-[200px]">
                     {displayLocationText}
                   </span>
                   <ChevronDown size={14} className="text-[#8E8E93] group-hover:text-[#171725] group-hover:translate-y-0.5 transition-all" />
@@ -121,10 +122,10 @@ export default function Header({ initialCategories = [] }) {
           {/* Center: Sticky Search Bar on inner pages when scrolled (Exact PlatinumRx behavior) */}
           {!isHomePage && (
             <div
-              className={`flex-1 max-w-xl mx-2 relative z-50 transition-all duration-300 ease-in-out ${
+              className={`relative z-50 mx-2 hidden max-w-xl flex-1 transition-all duration-300 ease-in-out md:block ${
                 isScrolled
                   ? "opacity-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 -translate-y-2 pointer-events-none hidden md:block"
+                  : "opacity-0 -translate-y-2 pointer-events-none"
               }`}
             >
               <SearchBox
@@ -136,7 +137,7 @@ export default function Header({ initialCategories = [] }) {
           )}
 
           {/* Right section: Wallet, Cart, Login */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
             {/* Wallet / Offers Icon */}
             <button
               onClick={() => {
@@ -146,7 +147,7 @@ export default function Header({ initialCategories = [] }) {
                 }
                 router.push("/account/wallet");
               }}
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#171725] hover:bg-gray-100 hover:text-black transition-colors cursor-pointer"
+              className="flex size-9 items-center justify-center rounded-full text-[#171725] transition-colors hover:bg-gray-100 hover:text-black sm:size-10"
               aria-label="Open wallet"
               title="Open wallet"
             >
@@ -156,7 +157,7 @@ export default function Header({ initialCategories = [] }) {
             {/* Cart Icon with badge */}
             <button
               onClick={openDrawer}
-              className="relative w-10 h-10 rounded-full flex items-center justify-center text-[#171725] hover:bg-gray-100 hover:text-black transition-colors cursor-pointer"
+              className="relative flex size-9 items-center justify-center rounded-full text-[#171725] transition-colors hover:bg-gray-100 hover:text-black sm:size-10"
               aria-label="Shopping Cart"
               title="Cart"
             >
@@ -174,22 +175,22 @@ export default function Header({ initialCategories = [] }) {
             {/* Auth actions */}
             {auth.admin ? (
               <div className="flex items-center gap-1.5">
-                <Link href="/admin" className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EAFA] px-4 py-2 text-[13px] font-bold text-[#7B2CBF]"><LayoutDashboard size={15}/>Dashboard</Link>
-                <button onClick={() => signOut("admin")} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold text-[#696974] hover:bg-gray-100 cursor-pointer"><LogOut size={15}/>Logout</button>
+                <Link href="/admin" aria-label="Open admin dashboard" title="Admin dashboard" className="grid size-9 place-items-center rounded-full bg-[#F3EAFA] font-bold text-[#7B2CBF] sm:inline-flex sm:h-10 sm:w-auto sm:gap-1.5 sm:px-4 sm:text-[13px]"><LayoutDashboard size={17}/><span className="hidden sm:inline">Dashboard</span></Link>
+                <button onClick={() => signOut("admin")} className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold text-[#696974] hover:bg-gray-100 sm:inline-flex"><LogOut size={15}/>Logout</button>
               </div>
             ) : auth.customer || user ? (
-              <div className="flex items-center gap-1">
+              <div className="hidden items-center gap-1 sm:flex">
                 <Link href="/account" className="px-3 py-2 text-sm font-semibold text-[#171725] hover:bg-gray-100 rounded-full transition-colors">{(auth.customer?.name || user?.name)?.split(" ")[0] || "Account"}</Link>
                 <button onClick={() => signOut("customer")} title="Logout" className="grid size-9 place-items-center rounded-full text-[#696974] hover:bg-gray-100 cursor-pointer"><LogOut size={16}/></button>
               </div>
             ) : auth.loaded ? (
               <Link
                 href="/login"
-                className="px-5 py-2 text-[14px] font-semibold text-[#FF6B5A] bg-[#FFF1EF] hover:bg-[#FFE5E1] active:bg-[#FFD8D3] rounded-full transition-colors tracking-wide"
+                className="hidden px-5 py-2 text-[14px] font-semibold text-[#FF6B5A] bg-[#FFF1EF] hover:bg-[#FFE5E1] active:bg-[#FFD8D3] rounded-full transition-colors tracking-wide sm:inline-flex"
               >
                 Login
               </Link>
-            ) : <div className="h-10 w-20 animate-pulse rounded-full bg-slate-100"/>}
+            ) : <div className="hidden h-10 w-20 animate-pulse rounded-full bg-slate-100 sm:block"/>}
           </div>
         </div>
 

@@ -8,7 +8,7 @@ import { categoryVerificationOptions, discountPercent, isPendingCategory, produc
 
 const icons = [Package, Layers, IndianRupee, Text, ImageIcon, Search, ClipboardCheck];
 const shortTitles = ["Basic info", "Category", "Pricing", "Description", "Images", "SEO", "Review"];
-const required = new Set(["product_name", "stock"]);
+const required = new Set(["product_name", "category", "subcategory", "sku", "mrp", "selling_price"]);
 const units = ["tablets", "capsules", "ml", "gm", "Sachet", "diapers"];
 const fieldLabels = Object.assign({}, ...productSteps.map(step => step.fields), { active: "Publish on website" });
 const input = "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-normal outline-none transition focus:border-[#7b2cbf] focus:ring-4 focus:ring-violet-50 disabled:bg-slate-50 disabled:text-slate-400";
@@ -158,6 +158,15 @@ export default function ProductForm({ categories, action, product, headerAction 
     }
   }
 
+  function publishErrorFeedback(nextErrors) {
+    const issues = Object.entries(nextErrors).map(([key, message]) => {
+      const base = key.split(".")[0];
+      const label = fieldLabels[base] || (base === "gallery_images" ? "Gallery image" : base.replaceAll("_", " "));
+      return { field: label, message };
+    });
+    setFeedback({ text: "Product cannot be published. Complete the fields below.", issues });
+  }
+
   function nextStep() {
     const invalid = Object.fromEntries(Object.entries(validateProduct(values, categories, { existingSlug: savedSlug })).filter(([key]) => key.split(".")[0] in current.fields));
     if (Object.keys(invalid).length) showErrors(invalid);
@@ -192,7 +201,10 @@ export default function ProductForm({ categories, action, product, headerAction 
     const publishing = intent === "publish";
     const invalid = validateProduct(values, categories, { publishing, existingSlug: savedSlug });
     if (publishing && !values.active) invalid.active = "Enable publication to publish this product.";
-    if (Object.keys(invalid).length) return showErrors(invalid);
+    if (Object.keys(invalid).length) {
+      publishErrorFeedback(invalid);
+      return showErrors(invalid);
+    }
 
     const payload = new FormData();
     for (const [key, value] of Object.entries({ ...values, auto_slug: !slugEdited, intent })) {
@@ -203,7 +215,10 @@ export default function ProductForm({ categories, action, product, headerAction 
     setPending(true);
     try {
       const result = await action(payload);
-      if (result.errors) showErrors(result.errors);
+      if (result.errors) {
+        if (publishing) publishErrorFeedback(result.errors);
+        showErrors(result.errors);
+      }
       else if (result.product) {
         setErrors({});
         const saved = result.product;
@@ -266,15 +281,18 @@ export default function ProductForm({ categories, action, product, headerAction 
   return <section>
     <PageHeader title={values.product_id ? "Edit product" : "Add product"} parent="Products" description={"Step " + (step + 1) + " of " + productSteps.length + " · " + current.title} secondaryAction={headerAction} />
 
-    <ol aria-label="Product form progress" className="mb-5 flex gap-1.5 rounded-xl border border-slate-200 bg-white p-3 sm:grid sm:grid-cols-7 sm:gap-2">
-      {shortTitles.map((title, index) => <li key={title} aria-current={index === step ? "step" : undefined} className="min-w-0 flex-1">
-        <button type="button" disabled={index > furthestStep || pending} onClick={() => openStep(index)} aria-label={`Open step ${index + 1}: ${title}`} className="block w-full text-left outline-none disabled:cursor-not-allowed">
-          <span className={"block h-1.5 rounded-full transition " + (index <= furthestStep ? "bg-[#7b2cbf]" : "bg-slate-100")} />
-          <span className={"mt-2 hidden truncate text-xs sm:block " + (index === step ? "font-extrabold text-[#7b2cbf]" : index <= furthestStep ? "font-semibold text-slate-700 hover:text-[#7b2cbf]" : "font-medium text-slate-400")}>{index + 1}. {title}</span>
-          <span className="sr-only sm:hidden">{index + 1}. {title}</span>
+    <ol aria-label="Product form progress" className="mb-5 flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      {shortTitles.map((title, index) => { const StepIcon = icons[index]; const active = index === step; const unlocked = index <= furthestStep; return <li key={title} aria-current={active ? "step" : undefined}>
+        <button type="button" disabled={!unlocked || pending} onClick={() => openStep(index)} aria-label={`Open step ${index + 1}: ${title}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-[#7b2cbf]/30 disabled:cursor-not-allowed disabled:border-slate-100 disabled:bg-slate-50 disabled:text-slate-400 disabled:shadow-none ${active ? "border-[#7b2cbf] bg-[#7b2cbf] text-white shadow-violet-200" : unlocked ? "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-[#7b2cbf]" : ""}`}>
+          <StepIcon size={16} aria-hidden="true"/><span>{index + 1}. {title}</span>{unlocked && index < furthestStep && <Check size={14} aria-label="Completed"/>}
         </button>
-      </li>)}
+      </li>; })}
     </ol>
+
+    {feedback && <div role={feedback.success ? "status" : "alert"} className={`mb-5 rounded-2xl border px-5 py-4 text-sm ${feedback.success ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>
+      <div className="flex flex-wrap items-center gap-2 font-bold">{feedback.success && <Check size={17}/>}<span>{feedback.text}</span>{feedback.id && <span className="break-all text-xs font-normal">Product ID: {feedback.id}</span>}{feedback.success && <Link href="/admin/products" className="ml-auto underline">Products</Link>}</div>
+      {feedback.issues?.length > 0 && <ul className="mt-3 grid gap-2 sm:grid-cols-2">{feedback.issues.map((issue, index) => <li key={`${issue.field}-${index}`} className="rounded-xl border border-red-200 bg-white/70 px-3 py-2"><b>{issue.field}:</b> {issue.message}</li>)}</ul>}
+    </div>}
 
     <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(230px,300px)]">
       <form noValidate onSubmit={event => { event.preventDefault(); if (step < lastStep) nextStep(); }} className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,.03)]">
@@ -386,12 +404,6 @@ export default function ProductForm({ categories, action, product, headerAction 
             </>}
           </div>
         </fieldset>
-
-        {feedback && <p role={feedback.success ? "status" : "alert"} className={"mx-5 mb-4 flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold sm:mx-6 " + (feedback.success ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800")}>
-          {feedback.success && <Check size={16} />}{feedback.text}
-          {feedback.id && <span className="break-all text-xs font-normal">Product ID: {feedback.id}</span>}
-          {feedback.success && <Link href="/admin/products" className="ml-auto underline">Products</Link>}
-        </p>}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">
           <button type="button" disabled={step === 0 || pending} onClick={() => move(step - 1, returnToReview)} className={secondary}><ArrowLeft size={16} />Back</button>
