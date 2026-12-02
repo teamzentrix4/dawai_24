@@ -13,10 +13,6 @@ export function middleware(request) {
     });
   }
 
-  if (pathname === "/login" && hasAdminSession) {
-    return NextResponse.redirect(new URL("/admin", request.url));
-  }
-
   if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !hasAdminSession) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", "/admin");
