@@ -61,10 +61,10 @@ export default function ReturnRefundPolicyPage() {
               Return, Refund &amp; Cancellation Policy
             </h1>
             <p className="text-xs sm:text-sm text-[#696974] max-w-3xl leading-relaxed">
-              At Dawai24, we are committed to ensuring complete satisfaction and patient safety. We provide a transparent 15-day return window on eligible pharmaceutical and healthcare products, paired with swift, automated refund processing.
+              At Davai24, we are committed to ensuring complete satisfaction and patient safety. We provide a transparent 15-day return window on eligible pharmaceutical and healthcare products, paired with swift, automated refund processing.
             </p>
             <p className="text-xs text-[#92929D] font-medium pt-1">
-              Last Updated: November 2026 • Platform: Dawai24
+              Last Updated: November 2026 • Platform: Davai24
             </p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function ReturnRefundPolicyPage() {
                 A. Policy Overview
               </h2>
               <p>
-                Dawai24 facilitates online dispensing of medicines and healthcare goods through licensed pharmacy premises. Because pharmaceuticals directly impact patient wellness, our cancellation and return procedures balance customer convenience with statutory medicine storage and handling standards.
+                Davai24 facilitates online dispensing of medicines and healthcare goods through licensed pharmacy premises. Because pharmaceuticals directly impact patient wellness, our cancellation and return procedures balance customer convenience with statutory medicine storage and handling standards.
               </p>
               
               {/* Highlight Cards */}
@@ -147,10 +147,10 @@ export default function ReturnRefundPolicyPage() {
               </h2>
               <div className="space-y-3">
                 <p>
-                  <strong>How can I cancel an order on Dawai24?</strong>
+                  <strong>How can I cancel an order on Davai24?</strong>
                 </p>
                 <p>
-                  An order for medicines or healthcare products can be cancelled directly from the <strong>&apos;My Orders&apos;</strong> screen on the Dawai24 website or by calling our customer care team at <strong>+91 89586 22622</strong> before the order is dispatched from our licensed pharmacy.
+                  An order for medicines or healthcare products can be cancelled directly from the <strong>&apos;My Orders&apos;</strong> screen on the Davai24 website or by calling our customer care team at <strong>+91 89586 22622</strong> before the order is dispatched from our licensed pharmacy.
                 </p>
                 <p>
                   If the order has already been handed to the courier partner, you may refuse acceptance upon delivery. Once returned to our pharmacy hub, the refund will be processed automatically.
@@ -168,7 +168,7 @@ export default function ReturnRefundPolicyPage() {
                   <strong>What is the time period for return of orders?</strong>
                 </p>
                 <p>
-                  Dawai24 provides an easy <strong>15-day return policy</strong>. You may initiate a return request from <strong>0 to 15 days</strong> from the date of physical delivery, provided the products fulfill the return eligibility criteria specified below.
+                  Davai24 provides an easy <strong>15-day return policy</strong>. You may initiate a return request from <strong>0 to 15 days</strong> from the date of physical delivery, provided the products fulfill the return eligibility criteria specified below.
                 </p>
                 <div className="bg-[#FAFBFD] border border-[#E2E8F0] p-4 rounded-2xl space-y-2">
                   <p className="text-xs sm:text-sm font-bold text-[#171725] flex items-center gap-2">
@@ -218,7 +218,7 @@ export default function ReturnRefundPolicyPage() {
                 E. How to Raise a Return Request
               </h2>
               <div className="space-y-3">
-                <p>Raising a return on Dawai24 is simple:</p>
+                <p>Raising a return on Davai24 is simple:</p>
                 <ol className="list-decimal pl-6 space-y-2 text-xs sm:text-sm">
                   <li><strong>Through Platform:</strong> Go to <em>Account &gt; Orders</em>, select the specific order, click <em>&quot;Raise Return&quot;</em>, select the item and reason, and upload a clear photo of the outer packaging and batch number.</li>
                   <li><strong>Through Phone Support:</strong> Call our customer care at <strong>+91 89586 22622</strong> (10 AM to 7 PM, Mon–Sat) with your Order ID.</li>
@@ -298,11 +298,11 @@ export default function ReturnRefundPolicyPage() {
                 I. Customer Support &amp; Grievance Redressal
               </h2>
               <p className="text-xs sm:text-sm text-[#475569]">
-                Need immediate help with a return, damaged parcel, or pending refund on Dawai24? Our team is ready to assist:
+                Need immediate help with a return, damaged parcel, or pending refund on Davai24? Our team is ready to assist:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm pt-1">
                 <div>
-                  <p className="font-bold text-[#171725]">Dawai24 Returns Desk:</p>
+                  <p className="font-bold text-[#171725]">Davai24 Returns Desk:</p>
                   <p className="text-[#696974]">Customer Support Operations</p>
                   <p className="text-[#696974]">Operating Hours: 10:00 AM - 7:00 PM (Mon-Sat)</p>
                 </div>

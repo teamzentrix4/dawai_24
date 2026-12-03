@@ -71,7 +71,7 @@ function SocialIcon({ id, size = 18 }) {
 }
 
 /**
- * Reusable SocialLinks component for Dawai24.
+ * Reusable SocialLinks component for Davai24.
  * Renders all configured social media platform links with:
  * - target="_blank"
  * - rel="noopener noreferrer"

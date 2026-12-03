@@ -17,7 +17,7 @@ export default function BlogShareButtons({ title }) {
   const handleWhatsApp = () => {
     if (typeof window !== "undefined") {
       const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        `${title} - Read on Dawai24: ${window.location.href}`
+        `${title} - Read on Davai24: ${window.location.href}`
       )}`;
       window.open(url, "_blank");
     }

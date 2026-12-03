@@ -23,7 +23,7 @@ import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const FAQ_CATEGORIES = [
   { id: "all", name: "All FAQs" },
-  { id: "general", name: "General & Dawai24" },
+  { id: "general", name: "General & Davai24" },
   { id: "substitutes", name: "Substitute Medicines" },
   { id: "prescriptions", name: "Prescription Upload" },
   { id: "orders", name: "Orders & Delivery" },
@@ -35,46 +35,46 @@ const FAQ_DATA = [
   // General
   {
     cat: "general",
-    q: "What is Dawai24?",
-    a: "Dawai24 is an online pharmacy platform dedicated to providing genuine, affordable medicines. As a customer, you enjoy complete price and composition transparency to ensure you get the best value for your essential daily and chronic prescriptions."
+    q: "What is Davai24?",
+    a: "Davai24 is an online pharmacy platform dedicated to providing genuine, affordable medicines. As a customer, you enjoy complete price and composition transparency to ensure you get the best value for your essential daily and chronic prescriptions."
   },
   {
     cat: "general",
-    q: "Are the medicines sold on Dawai24 genuine and authentic?",
-    a: "Yes, 100%. All medicines and healthcare products on Dawai24 are sourced directly from accredited, licensed pharmaceutical distributors and manufacturers. Every product is checked by registered pharmacists for tamper-proof seals and valid expiry dates."
+    q: "Are the medicines sold on Davai24 genuine and authentic?",
+    a: "Yes, 100%. All medicines and healthcare products on Davai24 are sourced directly from accredited, licensed pharmaceutical distributors and manufacturers. Every product is checked by registered pharmacists for tamper-proof seals and valid expiry dates."
   },
   {
     cat: "general",
-    q: "How does Dawai24 help me save money?",
+    q: "How does Davai24 help me save money?",
     a: "Pharmaceutical companies spend significantly on branding, promotion, and representative overheads, which inflates consumer MRP. Substitute medicines contain the exact same chemical salt molecule and active strength without marketing overheads, passing direct savings of up to 70% to you."
   },
 
   // Substitutes
   {
     cat: "substitutes",
-    q: "How to order medicine on Dawai24?",
-    a: "To order medicine on Dawai24, you can either search for your prescribed medicine or upload your prescription. You can also call or text our care team at +91 89586 22622 for assistance. We will recommend the best verified substitute for you to order. Provide delivery details, upload your prescription, and choose your preferred payment mode."
+    q: "How to order medicine on Davai24?",
+    a: "To order medicine on Davai24, you can either search for your prescribed medicine or upload your prescription. You can also call or text our care team at +91 89586 22622 for assistance. We will recommend the best verified substitute for you to order. Provide delivery details, upload your prescription, and choose your preferred payment mode."
   },
   {
     cat: "substitutes",
     q: "Is substitute medicine safe to consume?",
-    a: "Yes, substitute medicines are safe and as clinically effective as doctor-prescribed brand names. They contain the identical drug salts and are manufactured in accordance with strict GMP standards. Good Manufacturing Practice (GMP) guarantees high quality and efficacy. Dawai24 offers verified substitutes from top brands such as Cipla, Abbott, Sun Pharma, and Dr. Reddy's."
+    a: "Yes, substitute medicines are safe and as clinically effective as doctor-prescribed brand names. They contain the identical drug salts and are manufactured in accordance with strict GMP standards. Good Manufacturing Practice (GMP) guarantees high quality and efficacy. Davai24 offers verified substitutes from top brands such as Cipla, Abbott, Sun Pharma, and Dr. Reddy's."
   },
   {
     cat: "substitutes",
     q: "Why is substitute medicine cheaper?",
-    a: "Dawai24 eliminates unnecessary middle layers and sources directly from manufacturers and distributors. Furthermore, substitute medicines avoid heavy brand marketing expenses, allowing us to pass the savings straight to patients."
+    a: "Davai24 eliminates unnecessary middle layers and sources directly from manufacturers and distributors. Furthermore, substitute medicines avoid heavy brand marketing expenses, allowing us to pass the savings straight to patients."
   },
   {
     cat: "substitutes",
     q: "How to choose the right substitute medicine for myself?",
-    a: "Finding the right substitute is simple on Dawai24. Our smart platform identifies the exact active salt and dosage strength for your prescribed brand. Additionally, our registered pharmacists examine each uploaded prescription before dispensing to guarantee accurate bioequivalence."
+    a: "Finding the right substitute is simple on Davai24. Our smart platform identifies the exact active salt and dosage strength for your prescribed brand. Additionally, our registered pharmacists examine each uploaded prescription before dispensing to guarantee accurate bioequivalence."
   },
 
   // Prescriptions
   {
     cat: "prescriptions",
-    q: "Do I need a prescription to order medicines on Dawai24?",
+    q: "Do I need a prescription to order medicines on Davai24?",
     a: "Yes, for any Schedule H, H1, or X medication, a valid doctor's prescription is required by law. Non-prescription wellness products, healthcare devices, and over-the-counter (OTC) essentials do not require a prescription."
   },
   {
@@ -108,20 +108,20 @@ const FAQ_DATA = [
   // Payments & Pricing
   {
     cat: "payments",
-    q: "What payment methods are supported on Dawai24?",
+    q: "What payment methods are supported on Davai24?",
     a: "We accept UPI (Google Pay, PhonePe, Paytm), Credit/Debit cards, Net Banking, and Cash on Delivery (COD) for eligible locations."
   },
   {
     cat: "payments",
     q: "Are the prices inclusive of taxes?",
-    a: "Yes, all prices shown on Dawai24 are inclusive of applicable Goods and Services Tax (GST). There are no hidden fees."
+    a: "Yes, all prices shown on Davai24 are inclusive of applicable Goods and Services Tax (GST). There are no hidden fees."
   },
 
   // Returns & Refunds
   {
     cat: "returns",
     q: "What is the return window for medicines?",
-    a: "Dawai24 maintains an easy 15-day return policy for eligible products from the date of delivery in case of transit damage, expired batch, or incorrect medicine received."
+    a: "Davai24 maintains an easy 15-day return policy for eligible products from the date of delivery in case of transit damage, expired batch, or incorrect medicine received."
   },
   {
     cat: "returns",
@@ -171,7 +171,7 @@ export default function FaqsHelpCenterPage() {
               How Can We Help You?
             </h1>
             <p className="text-sm sm:text-base text-[#696974]">
-              Find answers regarding substitute medicines, prescription verification, order tracking, and refunds on Dawai24.
+              Find answers regarding substitute medicines, prescription verification, order tracking, and refunds on Davai24.
             </p>
           </div>
 

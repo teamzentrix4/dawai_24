@@ -167,7 +167,7 @@ export default function HomeBannerCarousel({ slides = [] }) {
                     >
                       {item.isFullBanner !== false ? (failedImages[item.id] ? (
                         <div className="grid size-full place-items-center bg-gradient-to-r from-[#243b83] to-[#526bd0] px-6 text-center">
-                          <div><p className="text-lg font-black text-white sm:text-xl">{item.title}</p><p className="mt-1 text-sm font-semibold text-white/75">Explore Dawai24</p></div>
+                          <div><p className="text-lg font-black text-white sm:text-xl">{item.title}</p><p className="mt-1 text-sm font-semibold text-white/75">Explore Davai24</p></div>
                         </div>
                       ) : (
                         <img

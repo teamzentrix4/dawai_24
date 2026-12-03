@@ -36,7 +36,7 @@ export default function SearchResults() {
     return (
       <div className="card p-10 text-center bg-white border border-[#E2E8F0] rounded-3xl">
         <SearchX size={40} className="mx-auto text-[#FF6B5A]" />
-        <h1 className="font-bold text-lg mt-3 text-[#171725]">Search Dawai24 Medicines</h1>
+        <h1 className="font-bold text-lg mt-3 text-[#171725]">Search Davai24 Medicines</h1>
         <p className="text-sm text-[#696974] mt-1">
           Type a medicine name, active salt composition, or brand above.
         </p>

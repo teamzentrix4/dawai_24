@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import SearchResults from "@/components/Search/SearchResults";
 import CategorySearchBar from "@/components/Common/CategorySearchBar";
 
-export const metadata = { title: "Search Medicines | Dawai24" };
+export const metadata = { title: "Search Medicines | Davai24" };
 
 export default function SearchPage() {
   return (

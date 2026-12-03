@@ -4,8 +4,8 @@ import { totals } from "@/lib/catalog";
 import { loadSession } from "@/lib/clientSession";
 
 const Ctx = createContext(null);
-const KEY = "dawai24-store-v1";
-const PENDING_CART_KEY = "dawai24-pending-cart";
+const KEY = "Davai24-store-v1";
+const PENDING_CART_KEY = "Davai24-pending-cart";
 
 const initial = { cart: [], wishlist: [], pin: "", user: null, addresses: [], orders: [], coupon: "" };
 const addCartLine = (cart, id, qty) => {

@@ -305,7 +305,7 @@ export default function ProductForm({ categories, action, product, headerAction 
           <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
             {step === 0 && <>
               {field("product_name", { placeholder: "e.g. Paracetamol 500 mg" })}
-              {field("brand", { placeholder: "e.g. Dawai24" })}
+              {field("brand", { placeholder: "e.g. Davai24" })}
               {field("manufacturer", { placeholder: "Manufacturer name" })}
               {field("sku", { placeholder: "e.g. MED-001", hint: "Optional for drafts. Required to publish." })}
               {field("slug", { placeholder: "product-name-prx-00001", hint: "The suggested slug gets the product ID on first save. You can enter your own slug." })}

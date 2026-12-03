@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import BrandSearchBar from "@/components/Search/BrandSearchBar";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Medicine Brands | Dawai24" };
+export const metadata = { title: "Medicine Brands | Davai24" };
 
 export default async function Brands({ searchParams }) {
   const sp = await searchParams;

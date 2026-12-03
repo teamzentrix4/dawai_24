@@ -2,7 +2,7 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export default function WhatsAppFloat() {
   const phoneNumber = SITE_CONFIG.whatsappNumber;
-  const message = "Hello Dawai24! I need some assistance.";
+  const message = "Hello Davai24! I need some assistance.";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

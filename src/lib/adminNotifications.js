@@ -37,7 +37,7 @@ export async function getAdminNotifications() {
                 break;
             case "customer":
                 title = "New customer";
-                message = `${label || "A customer"} joined Dawai24`;
+                message = `${label || "A customer"} joined Davai24`;
                 href = "/admin/customers";
                 break;
             case "contact":

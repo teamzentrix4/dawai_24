@@ -47,7 +47,7 @@ export default function ContactUsPage() {
       });
       if (!res.ok) throw new Error("Could not send message. Please try again.");
       setSubmitted(true);
-      toast("Thank you! Your message has been sent to the Dawai24 support desk.", "success");
+      toast("Thank you! Your message has been sent to the Davai24 support desk.", "success");
     } catch (err) {
       toast(err.message || "Failed to submit message", "error");
     } finally {
@@ -75,7 +75,7 @@ export default function ContactUsPage() {
             We Deliver Happiness!
           </h1>
           <p className="text-sm sm:text-base text-[#696974] max-w-2xl leading-relaxed">
-            Have questions regarding substitute medications, prescription validation, order tracking, or pharmacy licensing? Our registered pharmacists and support team at Dawai24 are always glad to assist you.
+            Have questions regarding substitute medications, prescription validation, order tracking, or pharmacy licensing? Our registered pharmacists and support team at Davai24 are always glad to assist you.
           </p>
         </section>
 
@@ -100,7 +100,7 @@ export default function ContactUsPage() {
                 </div>
                 <h3 className="text-xl font-bold text-[#171725]">Message Successfully Received!</h3>
                 <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formData.name}</strong>. A Dawai24 care representative has received your inquiry and will reach out to you shortly via <strong>{formData.email}</strong>.
+                  Thank you, <strong>{formData.name}</strong>. A Davai24 care representative has received your inquiry and will reach out to you shortly via <strong>{formData.email}</strong>.
                 </p>
                 <button
                   type="button"
@@ -184,7 +184,7 @@ export default function ContactUsPage() {
             )}
           </section>
 
-          {/* Right Column: Exact Dawai24 Contact Details Cards */}
+          {/* Right Column: Exact Davai24 Contact Details Cards */}
           <aside className="space-y-6">
             
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E9ECEF] shadow-2xs space-y-6">
@@ -242,7 +242,7 @@ export default function ContactUsPage() {
                 <ShieldCheck size={18} /> Genuine Dispensing Assurance
               </div>
               <p className="text-xs text-[#475569] leading-relaxed">
-                All prescription orders on Dawai24 are dispensed from licensed retail and wholesale pharmacies compliant with state drug licensing authorities and handled under registered pharmacist supervision.
+                All prescription orders on Davai24 are dispensed from licensed retail and wholesale pharmacies compliant with state drug licensing authorities and handled under registered pharmacist supervision.
               </p>
             </div>
 

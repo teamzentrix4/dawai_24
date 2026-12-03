@@ -67,13 +67,13 @@ export default function PrivacyPolicyPage() {
               <Lock size={16} /> Privacy &amp; Data Security
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171725] tracking-tight">
-              Dawai24 Privacy Policy
+              Davai24 Privacy Policy
             </h1>
             <p className="text-xs sm:text-sm text-[#696974] max-w-3xl leading-relaxed">
-              This Privacy Policy (&quot;Policy&quot;) elucidates the manner in which Dawai24 (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, utilizes, shares, and processes the information provided by you through the Dawai24 Platform and Website while delivering healthcare and pharmacy delivery services in compliance with the Information Technology Act, 2000, and the Digital Personal Data Protection Act, 2023.
+              This Privacy Policy (&quot;Policy&quot;) elucidates the manner in which Davai24 (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, utilizes, shares, and processes the information provided by you through the Davai24 Platform and Website while delivering healthcare and pharmacy delivery services in compliance with the Information Technology Act, 2000, and the Digital Personal Data Protection Act, 2023.
             </p>
             <p className="text-xs text-[#92929D] font-medium pt-1">
-              Last Updated: November 2026 • Platform: Dawai24
+              Last Updated: November 2026 • Platform: Davai24
             </p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
                 Personal information is any data that can directly or indirectly identify you. This encompasses de-identified data which, when correlated with other available information, enables your identification.
               </p>
               <p>
-                <strong>&quot;Sensitive Personal Data or Information&quot; (SPDI)</strong> refers to information relating to passwords, financial details, prescription records, doctor notes, physical health condition data, and diagnostic details provided to or received by Dawai24 for the purpose of validating, dispensing, and fulfilling medicine orders.
+                <strong>&quot;Sensitive Personal Data or Information&quot; (SPDI)</strong> refers to information relating to passwords, financial details, prescription records, doctor notes, physical health condition data, and diagnostic details provided to or received by Davai24 for the purpose of validating, dispensing, and fulfilling medicine orders.
               </p>
             </section>
 
@@ -138,7 +138,7 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-xl sm:text-2xl font-bold text-[#171725] border-b border-[#F0F2F5] pb-2">
                 2. Types of Data Collection
               </h2>
-              <p>When you register on Dawai24 or place an order, we may collect:</p>
+              <p>When you register on Davai24 or place an order, we may collect:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-xs sm:text-sm">
                 <li><strong>Contact information:</strong> Full name, delivery address, pin code, email address, and phone number.</li>
                 <li><strong>Prescription details:</strong> Uploaded prescription photos, doctor names, dosage directions, and medical items.</li>
@@ -153,7 +153,7 @@ export default function PrivacyPolicyPage() {
                 3. Data Collection Sources
               </h2>
               <p>
-                We gather information voluntarily provided by you when registering an account, searching for medicines, uploading prescription documents, or communicating with Dawai24 customer support via phone or email.
+                We gather information voluntarily provided by you when registering an account, searching for medicines, uploading prescription documents, or communicating with Davai24 customer support via phone or email.
               </p>
             </section>
 
@@ -187,7 +187,7 @@ export default function PrivacyPolicyPage() {
                 6. Disclosure and Transfer of Your Data
               </h2>
               <p>
-                <strong>Dawai24 does not sell, lease, or trade your medical or personal information to third-party marketing companies.</strong> Data is shared strictly with essential service providers:
+                <strong>Davai24 does not sell, lease, or trade your medical or personal information to third-party marketing companies.</strong> Data is shared strictly with essential service providers:
               </p>
               <ul className="list-disc pl-6 space-y-1 text-xs sm:text-sm">
                 <li>Registered pharmacists for prescription verification.</li>
@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
                 7. Data Protection &amp; Security Measures
               </h2>
               <p>
-                Dawai24 uses industry-standard 256-bit SSL encryption, restricted role-based internal access, and secure hosting environments to ensure your confidential health information remains completely protected.
+                Davai24 uses industry-standard 256-bit SSL encryption, restricted role-based internal access, and secure hosting environments to ensure your confidential health information remains completely protected.
               </p>
             </section>
 
@@ -213,7 +213,7 @@ export default function PrivacyPolicyPage() {
                 8. Your Rights &amp; Access Control
               </h2>
               <p>
-                You have the right to view, update, or correct your personal profile information, saved addresses, and past order history within your Dawai24 account dashboard.
+                You have the right to view, update, or correct your personal profile information, saved addresses, and past order history within your Davai24 account dashboard.
               </p>
             </section>
 
@@ -223,7 +223,7 @@ export default function PrivacyPolicyPage() {
                 9. Third-Party Services &amp; Links
               </h2>
               <p>
-                Dawai24 may contain links to external reference sources or information portals. We are not responsible for the privacy standards of external websites.
+                Davai24 may contain links to external reference sources or information portals. We are not responsible for the privacy standards of external websites.
               </p>
             </section>
 
@@ -243,7 +243,7 @@ export default function PrivacyPolicyPage() {
                 11. Consent &amp; Voluntary Disclosure
               </h2>
               <p>
-                By using Dawai24 and providing prescription images or address details, you consent to the processing of your data strictly for healthcare delivery purposes as described herein.
+                By using Davai24 and providing prescription images or address details, you consent to the processing of your data strictly for healthcare delivery purposes as described herein.
               </p>
             </section>
 
@@ -253,7 +253,7 @@ export default function PrivacyPolicyPage() {
                 12. Protection of Minors
               </h2>
               <p>
-                Dawai24 does not intentionally collect information from individuals under 18 years without the supervision and consent of a parent or legal guardian.
+                Davai24 does not intentionally collect information from individuals under 18 years without the supervision and consent of a parent or legal guardian.
               </p>
             </section>
 
@@ -263,7 +263,7 @@ export default function PrivacyPolicyPage() {
                 13. International Data Transfer
               </h2>
               <p>
-                All data collected by Dawai24 is stored and processed securely within servers located in India, in adherence with Indian data residency mandates.
+                All data collected by Davai24 is stored and processed securely within servers located in India, in adherence with Indian data residency mandates.
               </p>
             </section>
 
@@ -274,12 +274,12 @@ export default function PrivacyPolicyPage() {
                 14. Grievance Redressal &amp; Data Protection Officer
               </h2>
               <p className="text-xs sm:text-sm text-[#475569]">
-                For questions or grievances regarding personal information handling at Dawai24:
+                For questions or grievances regarding personal information handling at Davai24:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm pt-1">
                 <div>
                   <p className="font-bold text-[#171725]">Data Protection Cell:</p>
-                  <p className="text-[#696974]">Dawai24 Compliance Operations</p>
+                  <p className="text-[#696974]">Davai24 Compliance Operations</p>
                 </div>
                 <div className="space-y-1">
                   <p className="flex items-center gap-1.5 text-[#171725]">
@@ -310,7 +310,7 @@ export default function PrivacyPolicyPage() {
                 16. Data Breach Notification
               </h2>
               <p>
-                In the event of a security incident affecting user information, Dawai24 will take prompt corrective actions and notify affected users in accordance with applicable legal provisions.
+                In the event of a security incident affecting user information, Davai24 will take prompt corrective actions and notify affected users in accordance with applicable legal provisions.
               </p>
             </section>
 

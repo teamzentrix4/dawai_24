@@ -30,16 +30,16 @@ export default function AboutUsPage() {
 
   const faqs = [
     {
-      q: "How to order medicine on Dawai24?",
-      a: "To order medicine on Dawai24, you can either search for the prescribed medicine or upload your prescription. You can also contact our support helpline at +91 89586 22622 for assistance. We recommend verified, identical-salt substitutes for you to order. Enter the patient's details and shipping address, upload a valid prescription, and choose a suitable payment method."
+      q: "How to order medicine on Davai24?",
+      a: "To order medicine on Davai24, you can either search for the prescribed medicine or upload your prescription. You can also contact our support helpline at +91 89586 22622 for assistance. We recommend verified, identical-salt substitutes for you to order. Enter the patient's details and shipping address, upload a valid prescription, and choose a suitable payment method."
     },
     {
       q: "Is substitute medicine safe to consume?",
-      a: "Yes, substitute medicines are safe and clinically as effective as prescribed brand-name medicines. They contain the identical drug salts and active ingredients, manufactured to the same regulatory standards in GMP-certified facilities. Good Manufacturing Practice (GMP) ensures high-quality production standards. At Dawai24, we offer only verified substitutes from reputed pharmaceutical manufacturers such as Cipla, Abbott, Sun Pharma, Dr. Reddy's, and Torrent."
+      a: "Yes, substitute medicines are safe and clinically as effective as prescribed brand-name medicines. They contain the identical drug salts and active ingredients, manufactured to the same regulatory standards in GMP-certified facilities. Good Manufacturing Practice (GMP) ensures high-quality production standards. At Davai24, we offer only verified substitutes from reputed pharmaceutical manufacturers such as Cipla, Abbott, Sun Pharma, Dr. Reddy's, and Torrent."
     },
     {
       q: "Why is substitute medicine cheaper?",
-      a: "Dawai24 cuts out excessive distribution layers and sources directly from authorized manufacturers and distributors. Moreover, branded pharmaceutical companies spend heavily on marketing, promotion, and representative channels, which increases the consumer MRP. Substitute medicines offer the exact same therapeutic formulation without marketing markups, delivering up to 60-70% savings directly to you."
+      a: "Davai24 cuts out excessive distribution layers and sources directly from authorized manufacturers and distributors. Moreover, branded pharmaceutical companies spend heavily on marketing, promotion, and representative channels, which increases the consumer MRP. Substitute medicines offer the exact same therapeutic formulation without marketing markups, delivering up to 60-70% savings directly to you."
     },
     {
       q: "How to choose the right substitute medicine for myself?",
@@ -62,7 +62,7 @@ export default function AboutUsPage() {
         <section className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-[#E9ECEF] shadow-2xs space-y-6 text-center sm:text-left">
           <div className="space-y-3">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171725] tracking-tight">
-              Welcome To Dawai24
+              Welcome To Davai24
             </h1>
             <p className="text-base sm:text-lg md:text-xl font-medium text-[#2E7D32]">
               Your Trusted Online Medicine Delivery Partner — quick, safe, and convenient access to your medicines, right at your doorstep.
@@ -105,10 +105,10 @@ export default function AboutUsPage() {
           {/* Narrative Paragraph */}
           <div className="pt-2 text-sm sm:text-base text-[#475569] leading-relaxed space-y-3">
             <p>
-              Dawai24 was founded with a clear mission: ensuring that high monthly prescription costs never prevent patients and families from adhering to essential medical therapies. In a fast-moving world, visiting multiple offline pharmacies in search of prescribed medicines or affordable alternatives shouldn&apos;t be an ordeal.
+              Davai24 was founded with a clear mission: ensuring that high monthly prescription costs never prevent patients and families from adhering to essential medical therapies. In a fast-moving world, visiting multiple offline pharmacies in search of prescribed medicines or affordable alternatives shouldn&apos;t be an ordeal.
             </p>
             <p>
-              That is why Dawai24 provides a reliable, transparent online medicine discovery and delivery platform. Through Dawai24, you can order authentic medications and bioequivalent substitutes directly to your home, ensuring your family stays healthy without financial strain.
+              That is why Davai24 provides a reliable, transparent online medicine discovery and delivery platform. Through Davai24, you can order authentic medications and bioequivalent substitutes directly to your home, ensuring your family stays healthy without financial strain.
             </p>
           </div>
         </section>
@@ -117,7 +117,7 @@ export default function AboutUsPage() {
         <section className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E9ECEF] shadow-2xs space-y-6">
           <div className="border-b border-[#F0F2F5] pb-4">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#171725] tracking-tight">
-              Meet the Team: The People Behind Dawai24
+              Meet the Team: The People Behind Davai24
             </h2>
           </div>
 
@@ -127,7 +127,7 @@ export default function AboutUsPage() {
                 D24
               </div>
               <div>
-                <h3 className="text-lg font-bold text-[#171725]">Dawai24 Founding Team</h3>
+                <h3 className="text-lg font-bold text-[#171725]">Davai24 Founding Team</h3>
                 <p className="text-xs sm:text-sm text-[#2E7D32] font-semibold">Leadership, Supply Chain &amp; Tech</p>
                 <p className="text-xs text-[#696974] mt-0.5">Healthcare innovators dedicated to price transparency</p>
               </div>
@@ -146,7 +146,7 @@ export default function AboutUsPage() {
           </div>
 
           <p className="text-sm sm:text-base text-[#475569] leading-relaxed pt-2">
-            The team behind Dawai24 brings deep experience across pharmaceutical distribution, technology, and patient care. We believe modern software and organized logistics can democratize access to medicines by making prices clear, alternatives understandable, and delivery dependable for every pin code across India.
+            The team behind Davai24 brings deep experience across pharmaceutical distribution, technology, and patient care. We believe modern software and organized logistics can democratize access to medicines by making prices clear, alternatives understandable, and delivery dependable for every pin code across India.
           </p>
         </section>
 
@@ -160,10 +160,10 @@ export default function AboutUsPage() {
           </h2>
           <div className="space-y-3 text-sm sm:text-base text-[#475569] leading-relaxed">
             <p>
-              Dawai24 was established with a singular objective: <strong>to make healthcare and chronic medications genuinely affordable for every Indian family</strong>. We strive to simplify medicine purchasing by helping people discover high-quality medicines and authentic substitute options with identical efficacy.
+              Davai24 was established with a singular objective: <strong>to make healthcare and chronic medications genuinely affordable for every Indian family</strong>. We strive to simplify medicine purchasing by helping people discover high-quality medicines and authentic substitute options with identical efficacy.
             </p>
             <p>
-              This is especially crucial for individuals and senior citizens managing long-term conditions (including diabetes, cardiovascular health, hypertension, and thyroid care) who require ongoing monthly prescriptions. From comparing salts and reviewing doctor prescriptions to dispatching sealed parcels to doorsteps, Dawai24 makes the entire journey effortless.
+              This is especially crucial for individuals and senior citizens managing long-term conditions (including diabetes, cardiovascular health, hypertension, and thyroid care) who require ongoing monthly prescriptions. From comparing salts and reviewing doctor prescriptions to dispatching sealed parcels to doorsteps, Davai24 makes the entire journey effortless.
             </p>
             <p>
               As we scale our operations, our goal is to serve millions more households across urban and rural India, making dependable healthcare accessible at reasonable costs.
@@ -171,11 +171,11 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* 5. Why Choose Dawai24 for Medicine Home Delivery */}
+        {/* 5. Why Choose Davai24 for Medicine Home Delivery */}
         <section className="space-y-6">
           <div className="text-center sm:text-left space-y-1">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#171725] tracking-tight">
-              Why Choose Dawai24 for Medicine Home Delivery?
+              Why Choose Davai24 for Medicine Home Delivery?
             </h2>
             <p className="text-sm sm:text-base text-[#696974]">
               Transforming how Indian households procure their essential monthly healthcare needs.
@@ -243,7 +243,7 @@ export default function AboutUsPage() {
               Where We Serve
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-              Dawai24 operates in compliance with pharmaceutical dispensing standards, fulfilling and shipping medicine orders across India through trusted logistics partners.
+              Davai24 operates in compliance with pharmaceutical dispensing standards, fulfilling and shipping medicine orders across India through trusted logistics partners.
             </p>
           </div>
 
@@ -287,7 +287,7 @@ export default function AboutUsPage() {
                 <CheckCircle2 size={18} className="text-[#2E7D32]" /> States and Union Territories We Serve
               </h4>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Dawai24 delivers to customers across all <strong>28 States and 8 Union Territories of India</strong> through express courier partners.
+                Davai24 delivers to customers across all <strong>28 States and 8 Union Territories of India</strong> through express courier partners.
               </p>
             </div>
 
@@ -296,7 +296,7 @@ export default function AboutUsPage() {
                 <ShieldCheck size={18} className="text-[#FF6B5A]" /> Delivery Boundaries &amp; PIN Verification
               </h4>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                At present, Dawai24 serves only delivery destinations within the territory of India. Customers can enter their 6-digit PIN code at checkout to confirm exact delivery turnaround times.
+                At present, Davai24 serves only delivery destinations within the territory of India. Customers can enter their 6-digit PIN code at checkout to confirm exact delivery turnaround times.
               </p>
             </div>
           </div>
@@ -308,7 +308,7 @@ export default function AboutUsPage() {
               Regulatory Basis for Operations
             </div>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              Dawai24 operates strictly in accordance with the <strong>Drugs and Cosmetics Act, 1940</strong>, and the <strong>Drugs and Cosmetics Rules, 1945</strong>. Pharmaceutical sales are completed through licensed pharmacy premises and dispatched to customers in sealed packaging. All prescription drug dispensing is conducted under the direct supervision of qualified, registered pharmacists against valid medical prescriptions.
+              Davai24 operates strictly in accordance with the <strong>Drugs and Cosmetics Act, 1940</strong>, and the <strong>Drugs and Cosmetics Rules, 1945</strong>. Pharmaceutical sales are completed through licensed pharmacy premises and dispatched to customers in sealed packaging. All prescription drug dispensing is conducted under the direct supervision of qualified, registered pharmacists against valid medical prescriptions.
             </p>
           </div>
         </section>
@@ -320,7 +320,7 @@ export default function AboutUsPage() {
               Frequently asked questions
             </h2>
             <p className="text-xs sm:text-sm text-[#696974]">
-              Common queries about ordering substitute medicines on Dawai24.
+              Common queries about ordering substitute medicines on Davai24.
             </p>
           </div>
 

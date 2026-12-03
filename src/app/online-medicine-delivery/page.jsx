@@ -37,7 +37,7 @@ export default function OnlineMedicineDeliveryPage() {
     }
     setPinStatus({
       type: "success",
-      msg: `PIN ${cleanPin} is serviceable for Dawai24 doorstep medicine delivery! Estimated delivery: 2–3 business days.`
+      msg: `PIN ${cleanPin} is serviceable for Davai24 doorstep medicine delivery! Estimated delivery: 2–3 business days.`
     });
   };
 
@@ -45,7 +45,7 @@ export default function OnlineMedicineDeliveryPage() {
     {
       step: "01",
       title: "Upload Prescription or Search Medicines",
-      desc: "Easily upload a photo of your doctor's prescription or browse our extensive catalog of authentic generic and branded substitute medications on Dawai24.",
+      desc: "Easily upload a photo of your doctor's prescription or browse our extensive catalog of authentic generic and branded substitute medications on Davai24.",
       icon: UploadCloud
     },
     {
@@ -70,11 +70,11 @@ export default function OnlineMedicineDeliveryPage() {
 
   const deliveryFaqs = [
     {
-      q: "How long does medicine delivery take on Dawai24?",
+      q: "How long does medicine delivery take on Davai24?",
       a: "For metro cities, orders are typically delivered within 24 to 48 hours. For tier 2 and tier 3 cities, delivery usually takes 2 to 4 business days."
     },
     {
-      q: "Do I need a prescription to order medicines on Dawai24?",
+      q: "Do I need a prescription to order medicines on Davai24?",
       a: "Yes, for Schedule H, H1, and X prescription medications, a valid doctor's prescription is required by law. However, for over-the-counter (OTC) products and wellness supplements, no prescription is needed."
     },
     {
@@ -83,7 +83,7 @@ export default function OnlineMedicineDeliveryPage() {
     },
     {
       q: "What are the shipping charges for medicine delivery?",
-      a: "Dawai24 offers free delivery on eligible orders above ₹499. For smaller orders, a nominal delivery fee applies at checkout based on location."
+      a: "Davai24 offers free delivery on eligible orders above ₹499. For smaller orders, a nominal delivery fee applies at checkout based on location."
     }
   ];
 
@@ -108,7 +108,7 @@ export default function OnlineMedicineDeliveryPage() {
               Online Medicine Delivery
             </h1>
             <p className="text-base sm:text-lg text-[#2E7D32] font-semibold">
-              Safe, authentic, and fast doorstep delivery of chronic medicines and verified substitutes across India with Dawai24.
+              Safe, authentic, and fast doorstep delivery of chronic medicines and verified substitutes across India with Davai24.
             </p>
           </div>
 
@@ -152,7 +152,7 @@ export default function OnlineMedicineDeliveryPage() {
         <section className="space-y-6">
           <div className="text-center sm:text-left space-y-1">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#171725] tracking-tight">
-              How Dawai24 Medicine Delivery Works
+              How Davai24 Medicine Delivery Works
             </h2>
             <p className="text-xs sm:text-sm text-[#696974]">
               From doctor prescription validation to safe doorstep dispatch in 4 transparent stages.
@@ -302,7 +302,7 @@ export default function OnlineMedicineDeliveryPage() {
               Order Your Prescribed Medicines Online Today
             </h2>
             <p className="text-xs sm:text-sm text-gray-300">
-              Save up to 70% on your monthly prescription bills with guaranteed doorstep delivery from Dawai24.
+              Save up to 70% on your monthly prescription bills with guaranteed doorstep delivery from Davai24.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

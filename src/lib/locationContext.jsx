@@ -4,8 +4,8 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 
 const LocationContext = createContext(null);
 
-export const LOCATION_STORAGE_KEY = "dawai24_user_location";
-export const LOCATION_PROMPTED_KEY = "dawai24_location_prompted";
+export const LOCATION_STORAGE_KEY = "Davai24_user_location";
+export const LOCATION_PROMPTED_KEY = "Davai24_location_prompted";
 
 const DEFAULT_LOCATION = {
   city: "moraradabad",

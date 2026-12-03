@@ -344,7 +344,7 @@ export default function ForgotPassword() {
   return (
     <AuthShell
       title="Reset your password"
-      subtitle="Securely reset your Dawai24 customer account password."
+      subtitle="Securely reset your Davai24 customer account password."
     >
       <div className="space-y-4">
         {step !== "success" && (

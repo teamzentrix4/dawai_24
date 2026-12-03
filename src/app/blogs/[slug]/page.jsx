@@ -18,8 +18,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!slug) {
     return {
-      title: "Blog Article Not Found | Dawai24",
-      description: "The requested healthcare article could not be found on Dawai24.",
+      title: "Blog Article Not Found | Davai24",
+      description: "The requested healthcare article could not be found on Davai24.",
     };
   }
 
@@ -34,24 +34,24 @@ export async function generateMetadata({ params }) {
 
     if (!blog) {
       return {
-        title: "Understanding the Perception of Generic Medicine Online Quality | Dawai24",
+        title: "Understanding the Perception of Generic Medicine Online Quality | Davai24",
         description: "Learn about the efficacy, safety, and regulatory standards of buying generic medicines online in India.",
       };
     }
 
     return {
-      title: `${blog.title} | Dawai24 Health Blog`,
-      description: blog.subtitle || blog.body?.slice(0, 160) || "Read this healthcare article on Dawai24.",
+      title: `${blog.title} | Davai24 Health Blog`,
+      description: blog.subtitle || blog.body?.slice(0, 160) || "Read this healthcare article on Davai24.",
       openGraph: {
-        title: `${blog.title} | Dawai24`,
+        title: `${blog.title} | Davai24`,
         description: blog.subtitle || blog.body?.slice(0, 160) || "",
         images: blog.imageUrl ? [{ url: blog.imageUrl }] : [],
       },
     };
   } catch {
     return {
-      title: "Health Blog | Dawai24",
-      description: "Read helpful healthcare guides and wellness articles on Dawai24.",
+      title: "Health Blog | Davai24",
+      description: "Read helpful healthcare guides and wellness articles on Davai24.",
     };
   }
 }
@@ -194,7 +194,7 @@ Generic medicines undergo rigorous testing and adhere to similar regulatory requ
 
 ## Ensuring Quality While Buying Generic Medicines Online
 Set your mind at ease regarding these issues and make certain you get excellent generic medicines by following these steps:
-- Choose Reputable Online Pharmacies: Use reputed platforms like Dawai24. These are known to source their products from certified manufacturers and maintain stringent quality standards.
+- Choose Reputable Online Pharmacies: Use reputed platforms like Davai24. These are known to source their products from certified manufacturers and maintain stringent quality standards.
 - Check the regulatory approvals: Look for approval from health authorities, such as CDSCO in India or the FDA of other countries, regarding the medicine being used.
 - Customer Reviews: Customer reviews are insights into the platform’s reliability, product quality, and delivery efficiency.
 - Check Packaging and Expiry Dates: Upon delivery, check for evidence of tampering. Ensure that the medicine has an explicit, valid expiry date.
@@ -417,7 +417,7 @@ By understanding facts and handling common misconceptions, one can confidently m
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF6B5A]">
-                      Dawai24 Quality Commitment
+                      Davai24 Quality Commitment
                     </span>
                     <h3 className="font-bold text-[#171725] text-base sm:text-lg">
                       Same Salt. Same Potency. Smaller Bill.
@@ -532,7 +532,7 @@ By understanding facts and handling common misconceptions, one can confidently m
                 </div>
               </div>
 
-              {/* 3. Dawai24 Preferred Source Banner */}
+              {/* 3. Davai24 Preferred Source Banner */}
               <div
                 data-slot="preferred-source-google"
                 className="bg-white flex items-center gap-4 rounded-xl border border-[#E9ECEF] px-4 py-3.5 shadow-2xs"
@@ -551,7 +551,7 @@ By understanding facts and handling common misconceptions, one can confidently m
                   <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
                 </svg>
                 <p className="text-xs font-bold text-[#171725] leading-snug">
-                  Add <span className="text-[#FF6B5A]">Dawai24</span> as a preferred healthcare source on Google
+                  Add <span className="text-[#FF6B5A]">Davai24</span> as a preferred healthcare source on Google
                 </p>
               </div>
 

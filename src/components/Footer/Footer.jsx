@@ -140,7 +140,7 @@ export default function Footer() {
       {/* Legal & Copyright */}
       <div className="border-t border-[#F0F2F5] bg-[#F8F9FA] py-5">
         <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#92929D]">
-          <p>© {new Date().getFullYear()} Dawai24. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Davai24. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-[#FF6B5A] transition-colors">Privacy</Link>
             <Link href="/terms-and-conditions" className="hover:text-[#FF6B5A] transition-colors">Terms</Link>

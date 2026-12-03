@@ -19,10 +19,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Health & Medicine Information You Can Trust | Dawai24 Blogs",
+  title: "Health & Medicine Information You Can Trust | Davai24 Blogs",
   description: "Find trusted health articles on medicines, substitute generics, symptoms, and everyday healthcare curated to help you make informed decisions.",
   openGraph: {
-    title: "Health & Medicine Information You Can Trust | Dawai24",
+    title: "Health & Medicine Information You Can Trust | Davai24",
     description: "Explore verified healthcare articles, generic medicine guides, and wellness advice.",
   },
 };
@@ -99,7 +99,7 @@ export default async function BlogsPage() {
       >
         <div className="container-x flex flex-col items-center gap-4 py-12 text-center md:gap-6 md:py-18">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#FF6B5A] border border-[#FF6B5A]/20 shadow-2xs">
-            <Sparkles size={14} /> Dawai24 Healthcare Knowledge Hub
+            <Sparkles size={14} /> Davai24 Healthcare Knowledge Hub
           </span>
           <h1 
             data-testid="blog-list-hero-title" 
@@ -316,7 +316,7 @@ export default async function BlogsPage() {
                     Never Overpay for Prescriptions Again
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    Substitute medicines share identical active pharmaceutical ingredients, strict safety standards, and bioequivalence with expensive branded medicines. Search your salt on Dawai24 to save up to 70%.
+                    Substitute medicines share identical active pharmaceutical ingredients, strict safety standards, and bioequivalence with expensive branded medicines. Search your salt on Davai24 to save up to 70%.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -342,7 +342,7 @@ export default async function BlogsPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#F1F5F9]">
                 <div>
                   <h3 className="text-lg font-bold text-[#0F172A]">Our Clinical Review Standards</h3>
-                  <p className="text-xs text-[#64748B]">All Dawai24 articles are verified for medical veracity and clinical safety.</p>
+                  <p className="text-xs text-[#64748B]">All Davai24 articles are verified for medical veracity and clinical safety.</p>
                 </div>
                 <div className="flex items-center gap-2 text-[#16A34A] text-xs font-semibold">
                   <ShieldCheck size={18} />

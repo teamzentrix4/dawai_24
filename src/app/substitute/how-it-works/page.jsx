@@ -18,8 +18,8 @@ import {
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 export const metadata = {
-  title: "How Medicine Substitution Works | Dawai24",
-  description: "Learn how Dawai24 helps you find bioequivalent, affordable substitute medicines with identical active salts and save up to 60-70% on monthly prescription bills.",
+  title: "How Medicine Substitution Works | Davai24",
+  description: "Learn how Davai24 helps you find bioequivalent, affordable substitute medicines with identical active salts and save up to 60-70% on monthly prescription bills.",
 };
 
 export default function HowSubstituteWorksPage() {
@@ -64,7 +64,7 @@ export default function HowSubstituteWorksPage() {
     },
     {
       title: "WHO-GMP Certified Manufacturers",
-      desc: "All substitutes listed on Dawai24 are produced by top Indian and global pharmaceutical giants adhering to stringent Good Manufacturing Practices.",
+      desc: "All substitutes listed on Davai24 are produced by top Indian and global pharmaceutical giants adhering to stringent Good Manufacturing Practices.",
       icon: Building2,
       color: "text-blue-600",
       bg: "bg-blue-50"
@@ -111,7 +111,7 @@ export default function HowSubstituteWorksPage() {
               How Medicine Substitution Works
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
-              Understand how Dawai24 empowers you to find high-quality, bioequivalent alternatives to expensive branded medicines—ensuring the exact same therapeutic outcome at a fraction of the cost.
+              Understand how Davai24 empowers you to find high-quality, bioequivalent alternatives to expensive branded medicines—ensuring the exact same therapeutic outcome at a fraction of the cost.
             </p>
           </div>
 
@@ -253,7 +253,7 @@ export default function HowSubstituteWorksPage() {
             Important Clinical &amp; Medical Disclaimer
           </div>
           <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            While generic and substitute medicines contain identical active pharmaceutical ingredients (salts) and matching strengths, patient physiology and treatment plans vary. Dawai24 advises all patients to discuss substitute alternatives with their consulting physician or certified pharmacist. For critical narrow therapeutic index medicines, always adhere strictly to your specialist&apos;s recommendations. Dawai24 dispenses prescription medications only under the clinical supervision of registered pharmacists against a valid prescription.
+            While generic and substitute medicines contain identical active pharmaceutical ingredients (salts) and matching strengths, patient physiology and treatment plans vary. Davai24 advises all patients to discuss substitute alternatives with their consulting physician or certified pharmacist. For critical narrow therapeutic index medicines, always adhere strictly to your specialist&apos;s recommendations. Davai24 dispenses prescription medications only under the clinical supervision of registered pharmacists against a valid prescription.
           </p>
         </section>
 

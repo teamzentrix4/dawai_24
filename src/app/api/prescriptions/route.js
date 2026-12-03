@@ -7,10 +7,10 @@ const responseFields = { id: true, status: true, createdAt: true };
 
 export async function POST(request) {
     const body = await request.json().catch(() => null);
-    const customerName = typeof body ? .customerName === "string" ? body.customerName.trim() || null : null;
-    const customerPhone = typeof body ? .customerPhone === "string" ? body.customerPhone.trim() : "";
-    const notes = typeof body ? .notes === "string" ? body.notes.trim() || null : null;
-    const fileUrl = body ? .fileUrl;
+    const customerName = typeof body?.customerName === "string" ? body.customerName.trim() || null : null;
+    const customerPhone = typeof body?.customerPhone === "string" ? body.customerPhone.trim() : "";
+    const notes = typeof body?.notes === "string" ? body.notes.trim() || null : null;
+    const fileUrl = body?.fileUrl;
 
     if (!/^[6-9]\d{9}$/.test(customerPhone) || typeof fileUrl !== "string" || !fileUrl) {
         return NextResponse.json({ error: "Enter valid prescription details." }, { status: 400 });

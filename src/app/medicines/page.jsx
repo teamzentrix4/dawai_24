@@ -3,7 +3,7 @@ import ProductListing from "@/components/Products/ProductListing";
 import CategorySearchBar from "@/components/Common/CategorySearchBar";
 import { getActiveProducts } from "@/lib/dbCatalog";
 
-export const metadata = { title: "Buy Medicines Online | Dawai24" };
+export const metadata = { title: "Buy Medicines Online | Davai24" };
 export const dynamic = "force-dynamic";
 
 export default async function MedicinesPage({ searchParams }) {
