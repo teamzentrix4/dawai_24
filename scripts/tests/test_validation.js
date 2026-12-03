@@ -8,7 +8,7 @@ const {
   validateAddress,
   validateNumeric,
   validateFileUpload
-} = require('./src/lib/validation');
+} = require('../../src/lib/validation');
 
 let passed = 0;
 let failed = 0;

@@ -106,7 +106,7 @@ export default function Footer() {
             <Logo width={42} height={42} />
             <div className="pt-2 text-[12px] text-[#92929D] space-y-1">
               <p><strong className="text-[#171725]">Address: </strong>A-11, Amity Rd, A Block, C Block, Sector 125, Noida, Uttar Pradesh 201313</p>
-              <p><strong className="text-[#171725]">Support: </strong>8958622622</p>
+              <p><strong className="text-[#171725]">Support: </strong>9193393329</p>
             </div>
             
             {/* Social Media Links */}

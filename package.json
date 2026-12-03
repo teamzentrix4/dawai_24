@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "start": "next start"
+    "start": "next start",
+    "test:validation": "node scripts/tests/test_validation.js",
+    "test:home": "node scripts/tests/test_get.js",
+    "test:search": "node scripts/tests/test_search_speed.js",
+    "verify:social": "node scripts/tests/verify_social.js",
+    "audit:forms": "node scripts/audit/scan_forms.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

@@ -40,8 +40,8 @@ async function testCarousel() {
         const links = Array.from(document.querySelectorAll('[data-slot="banner-carousel"] a'));
         return links.map(l => ({
             href: l.getAttribute('href'),
-            img: l.querySelector('img') ? .getAttribute('src'),
-            alt: l.querySelector('img') ? .getAttribute('alt')
+            img: l.querySelector('img')?.getAttribute('src'),
+            alt: l.querySelector('img')?.getAttribute('alt')
         }));
     });
     console.log('Banner links found:', bannerLinks);

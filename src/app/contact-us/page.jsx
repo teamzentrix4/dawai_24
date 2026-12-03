@@ -200,7 +200,7 @@ export default function ContactUsPage() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-[#696974]">Helpline &amp; Support</p>
-                    <a href="tel:+918958622622" className="font-bold text-[#171725] hover:text-[#2E7D32] text-sm sm:text-base transition-colors">
+                    <a href="tel:+919193393329" className="font-bold text-[#171725] hover:text-[#2E7D32] text-sm sm:text-base transition-colors">
                       +91 89586 22622
                     </a>
                     <p className="text-[11px] text-[#92929D] mt-0.5">Mon–Sat: 10:00 AM – 7:00 PM</p>

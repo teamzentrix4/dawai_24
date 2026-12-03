@@ -275,7 +275,7 @@ export default function FaqsHelpCenterPage() {
             </p>
             <div className="pt-2">
               <a
-                href="tel:+918958622622"
+                href="tel:+919193393329"
                 className="inline-flex items-center gap-2 font-bold text-sm text-[#2E7D32] hover:underline"
               >
                 +91 89586 22622 <ArrowRight size={14} />

@@ -17,14 +17,15 @@ function findFiles(dir, filter) {
   return results;
 }
 
-const srcFiles = findFiles(path.join(__dirname, 'src'), f => f.endsWith('.jsx') || f.endsWith('.js'));
+const projectRoot = path.resolve(__dirname, '..', '..');
+const srcFiles = findFiles(path.join(projectRoot, 'src'), f => f.endsWith('.jsx') || f.endsWith('.js'));
 const formFiles = [];
 
 for (const file of srcFiles) {
   const content = fs.readFileSync(file, 'utf8');
   if (/<form\b|onSubmit\s*=|useForm\b|handleSubmit\b|FormData\b|<input\b|<textarea\b/i.test(content)) {
     // Check if it has actual interactive forms/inputs (not just purely static displays)
-    const rel = path.relative(__dirname, file);
+    const rel = path.relative(projectRoot, file);
     formFiles.push(rel);
   }
 }
