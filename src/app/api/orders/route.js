@@ -68,7 +68,16 @@ export async function POST(request) {
 
     const [settings, couponRow] = await Promise.all([
       db.storeSetting.findMany(),
-      coupon ? db.coupon.findFirst({ where: { code: String(coupon).toUpperCase(), active: true } }) : null,
+      coupon ? db.coupon.findFirst({
+        where: {
+          code: String(coupon).toUpperCase(),
+          active: true,
+          AND: [
+            { OR: [{ startsAt: null }, { startsAt: { lte: new Date() } }] },
+            { OR: [{ endsAt: null }, { endsAt: { gte: new Date() } }] },
+          ],
+        },
+      }) : null,
     ]);
 
     const config = Object.fromEntries(settings.map((row) => [row.key, Number(row.value)]));

@@ -4,10 +4,16 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { money } from "@/lib/catalog";
 import ProductImage from "@/components/Common/ProductImage";
+import { BadgePercent, Megaphone } from "lucide-react";
 
 export default function ProductCard({ product: p }) {
-  const { requestAddToCart, cart } = useStore();
+  const { requestAddToCart, cart, couponRules } = useStore();
   const inCart = (cart || []).some((item) => (item.id === p.id || item.productId === p.id));
+  const promotion = p.promotions?.[0];
+  const coupon = Object.values(couponRules || {})[0];
+  const couponOffer = coupon
+    ? coupon.type === "PERCENT" ? `${Number(coupon.value)}% off` : `${money(Number(coupon.value))} off`
+    : "";
 
   return (
     <div className="bg-white rounded-2xl border border-[#ECEEF2] p-4 flex flex-col justify-between h-full relative hover:shadow-md transition-shadow">
@@ -64,6 +70,23 @@ export default function ProductCard({ product: p }) {
             </span>
           )}
         </div>
+
+        {(promotion || coupon) && (
+          <div className="mb-3 space-y-1.5">
+            {promotion && (
+              <div className="flex items-start gap-1.5 rounded-lg bg-violet-50 px-2 py-1.5 text-[10px] font-bold leading-tight text-[#6d28a8]" title={promotion.description || promotion.name}>
+                <Megaphone size={12} className="mt-px shrink-0" />
+                <span className="line-clamp-2">{promotion.badge}{promotion.description ? ` · ${promotion.description}` : ""}</span>
+              </div>
+            )}
+            {coupon && (
+              <div className="flex items-start gap-1.5 rounded-lg bg-emerald-50 px-2 py-1.5 text-[10px] font-semibold leading-tight text-emerald-700">
+                <BadgePercent size={12} className="mt-px shrink-0" />
+                <span>Use <b>{coupon.code}</b> for {couponOffer}{Number(coupon.minOrderValue) > 0 ? ` above ${money(Number(coupon.minOrderValue))}` : ""}</span>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Bottom Section: Add to Cart button matching reference */}

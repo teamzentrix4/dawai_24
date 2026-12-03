@@ -15,16 +15,46 @@ export function mapProduct(p) {
     image: p.imageUrl || p.images?.[0]?.url || "",
     rating: 0,
     reviews: 0,
+    promotions: (p.promotions || []).map(({ id, name, badge, description }) => ({ id, name, badge, description })),
     details: [["Brand", p.brand?.name || ""], ["Pack size", p.pack || ""], ["Category", p.category?.name || ""], ["Prescription", p.prescriptionRequired ? "Required" : "Not required"]],
   };
 }
 
-const include = { brand: true, category: true, subcategory: true, images: { orderBy: { sortOrder: "asc" } } };
+const productInclude = () => {
+  const now = new Date();
+  return {
+    brand: true,
+    category: true,
+    subcategory: true,
+    images: { orderBy: { sortOrder: "asc" } },
+    promotions: {
+      where: {
+        active: true,
+        AND: [
+          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
+          { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
+        ],
+      },
+      orderBy: { createdAt: "desc" },
+    },
+  };
+};
 export async function getActiveProducts(where = {}) {
-  const rows = await db.product.findMany({ where: { AND: [publicProductFilter, where] }, include, orderBy: { createdAt: "desc" } });
-  return rows.map(mapProduct);
+  const rows = await db.product.findMany({ where: { AND: [publicProductFilter, where] }, include: productInclude(), orderBy: { createdAt: "desc" } });
+  const now = new Date();
+  const globalPromotions = await db.promotion.findMany({
+    where: { productId: null, active: true, AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }] },
+    orderBy: { createdAt: "desc" },
+  });
+  return rows.map((row) => mapProduct({ ...row, promotions: [...row.promotions, ...globalPromotions] }));
 }
 export async function getActiveProduct(slug) {
-  const row = await db.product.findFirst({ where: { ...publicProductFilter, slug }, include });
-  return row ? mapProduct(row) : null;
+  const row = await db.product.findFirst({ where: { ...publicProductFilter, slug }, include: productInclude() });
+  if (!row) return null;
+  const now = new Date();
+  const globalPromotions = await db.promotion.findMany({
+    where: { productId: null, active: true, AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }] },
+    orderBy: { createdAt: "desc" },
+  });
+  return mapProduct({ ...row, promotions: [...row.promotions, ...globalPromotions] });
 }

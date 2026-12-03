@@ -402,8 +402,46 @@ export async function updatePrescriptionStatus(formData){
   refresh("/admin","/admin/prescriptions");
   revalidatePath("/admin/prescriptions/[id]","page");
 }
-export async function createCoupon(formData){await db.coupon.create({data:{code:formData.get("code")?.toString().toUpperCase(),type:formData.get("type")?.toString(),value:Number(formData.get("value")),minOrderValue:Number(formData.get("minOrderValue")||0),active:true}});refresh("/admin/marketing");}
-export async function deleteCoupon(formData){await db.coupon.delete({where:{id:formData.get("id")?.toString()}});refresh("/admin/marketing");}
+const refreshMarketing = () => refresh("/admin/marketing", "/api/catalog/coupons", "/api/catalog/products", "/medicines", "/health-products", "/wishlist");
+export async function createCoupon(formData){
+  if(!await getAdminSession()) return;
+  const code=formData.get("code")?.toString().trim().toUpperCase(),type=formData.get("type")?.toString(),value=Number(formData.get("value")),minOrderValue=Math.max(0,Number(formData.get("minOrderValue"))||0);
+  const startsAt=bannerDate(formData.get("startsAt")),endsAt=bannerDate(formData.get("endsAt"));
+  if(!code||!["PERCENT","FIXED"].includes(type)||!Number.isFinite(value)||value<=0||(type==="PERCENT"&&value>100)||(startsAt&&endsAt&&endsAt<startsAt)) return;
+  const data={type,value,minOrderValue,active:formData.get("active")==="on",startsAt,endsAt};
+  await db.coupon.upsert({where:{code},create:{code,...data},update:data});
+  refreshMarketing();
+}
+export async function toggleCoupon(formData){
+  if(!await getAdminSession()) return;
+  await db.coupon.updateMany({where:{id:formData.get("id")?.toString()},data:{active:formData.get("active")==="true"}});
+  refreshMarketing();
+}
+export async function deleteCoupon(formData){
+  if(!await getAdminSession()) return;
+  await db.coupon.deleteMany({where:{id:formData.get("id")?.toString()}});
+  refreshMarketing();
+}
+export async function createPromotion(formData){
+  if(!await getAdminSession()) return;
+  const name=formData.get("name")?.toString().trim(),badge=formData.get("badge")?.toString().trim(),description=formData.get("description")?.toString().trim()||null,rawProductId=formData.get("productId")?.toString();
+  const startsAt=bannerDate(formData.get("startsAt")),endsAt=bannerDate(formData.get("endsAt"));
+  if(!name||!badge||name.length>100||badge.length>40||(description&&description.length>160)||(startsAt&&endsAt&&endsAt<startsAt)) return;
+  const productId=rawProductId&&rawProductId!=="ALL"?rawProductId:null;
+  if(productId&&!await db.product.findUnique({where:{id:productId},select:{id:true}})) return;
+  await db.promotion.create({data:{name,badge,description,productId,active:formData.get("active")==="on",startsAt,endsAt}});
+  refreshMarketing();
+}
+export async function togglePromotion(formData){
+  if(!await getAdminSession()) return;
+  await db.promotion.updateMany({where:{id:formData.get("id")?.toString()},data:{active:formData.get("active")==="true"}});
+  refreshMarketing();
+}
+export async function deletePromotion(formData){
+  if(!await getAdminSession()) return;
+  await db.promotion.deleteMany({where:{id:formData.get("id")?.toString()}});
+  refreshMarketing();
+}
 export async function logoutAdmin(){await destroySession("ADMIN");redirect("/");}
 export async function saveAdminProfile(formData){const id=formData.get("id")?.toString(),name=formData.get("name")?.toString().trim(),email=formData.get("email")?.toString().trim().toLowerCase();if(!name||!email)return;if(id)await db.adminUser.update({where:{id},data:{name,email}});else await db.adminUser.create({data:{name,email,role:"ADMIN"}});refresh("/admin","/admin/settings");}
 export async function saveStoreSettings(formData){const values={FREE_DELIVERY_ABOVE:String(Math.max(0,Number(formData.get("freeDeliveryAbove"))||0)),DELIVERY_FEE:String(Math.max(0,Number(formData.get("deliveryFee"))||0))};await db.$transaction(Object.entries(values).map(([key,value])=>db.storeSetting.upsert({where:{key},update:{value},create:{key,value}})));refresh("/admin/settings","/cart","/checkout");}
